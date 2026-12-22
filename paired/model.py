@@ -67,7 +67,7 @@ def logistic(x,y,strength=1.0):
 
 def chance(model,x):
     if x is None: return 0.5
-    if isinstance(x,(float,int)):x=[x]
+    if np.isscalar(x):x=[float(x)]
     z=model['intercept']+fsum((v-u)*w/s for v,u,w,s in zip(x,model['center'],model['coef'],model['scale'],strict=True))
     return float(expit(z))
 
