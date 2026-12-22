@@ -106,6 +106,10 @@ def clean_contents(raw):
     for i in range(min(6,max(0,(len(pages)-1)//4))):
         if not pages[i].strip():
             continue
+        labels=re.findall(r"(?m)^\s*\[(\d{1,3})\]",pages[i])
+        if len(labels)>8 and len(set(labels))<len(labels) and "1" not in labels:
+            # Repeated literature indexes in early data tables do not start a bibliography.
+            pages[i]=re.sub(r"(?m)^([ \t]*)\[\d{1,3}\]",r"\1[ref]",pages[i])
         if END_MARK.search(pages[i]) and len(STOP.findall(pages[i]))<2:
             pages[i]=END_MARK.sub("\n",pages[i])
     return "\f".join(pages)
