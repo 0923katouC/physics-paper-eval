@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+cache/
+.raw/
+private/
+*.parquet
+*.zip
+*.log
+*.pdf
+!results/figures/*.pdf
+!docs/figures/*.pdf
+.env

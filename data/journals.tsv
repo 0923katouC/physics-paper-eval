@@ -1,0 +1,35 @@
+journal	class	bibstem	doi_regex	quota	scope	source
+Nature	A	Natur	10\.1038/s41586-	*:10	跨学科自然科学	https://www.nature.com/nature/for-authors/editorial-criteria-and-processes
+Science	A	Sci	10\.1126/science\.	*:10	跨学科科学发现与方法	https://www.science.org/journal/science
+PRL	B	PhRvL	10\.1103/physrevlett\.	Astro:8 GR:8 HEP:10 Matter:6 Quantum:6 Nuclear:4 Dynamics:4	物理各分支的重要进展与快报	https://journals.aps.org/prl/about
+PRX	B	PhRvX	10\.1103/physrevx\.	Astro:4 GR:4 HEP:4 Matter:4 Quantum:4 Nuclear:2 Dynamics:2	广泛物理方向的高影响研究	https://journals.aps.org/prx/
+NatPhys	B	NatPh	10\.1038/s41567-	Astro:4 GR:4 HEP:4 Matter:4 Quantum:4 Nuclear:2 Dynamics:2	基础与应用物理的重要进展	https://www.nature.com/nphys/aims
+NatAstron	B	NatAs	10\.1038/s41550-	*:10	天文、天体物理与行星科学	https://www.nature.com/natastron/submission-guidelines/about/aims
+ApJL	B	ApJ	10\.3847/2041-8213/	*:14	天文快报与及时性强的结果	https://journals.aas.org/astrophysical-journal-letters/
+PRXQuantum	B	PRXQ	10\.1103/prxquantum\.	*:6	量子信息科学与技术	https://journals.aps.org/prxquantum/about
+NatCommun	B	NatCo	10\.1038/s41467-	*:6	自然科学综合研究	https://www.nature.com/ncomms/aims
+SciAdv	B	SciA	10\.1126/sciadv\.	*:6	跨学科研究与专业突破	https://www.science.org/journal/sciadv
+PRD	C	PhRvD	10\.1103/physrevd\.	Astro:8 GR:8 HEP:10	粒子、场、引力与宇宙学	https://journals.aps.org/prd/about
+JHEP	C	JHEP	10\.1007/jhep	Astro:4 GR:6 HEP:10	高能理论、现象学与实验	https://link.springer.com/journal/13130/aims-and-scope
+JCAP	C	JCAP	10\.1088/1475-7516/	Astro:8 GR:6 HEP:6	宇宙学、粒子天体物理及交叉方向	https://jcap.sissa.it/site/about/
+PLB	C	PhLB	10\.1016/j\.physletb\.	*:6	核、粒子及相关方向快报	https://www.sciencedirect.com/journal/physics-letters-b
+EPJC	C	EPJC	10\.1140/epjc/	*:6	粒子与场论、引力及宇宙学	https://link.springer.com/journal/10052
+CQG	C	CQGra	10\.1088/1361-6382/	*:6	经典引力与量子引力	https://iopscience.iop.org/journal/0264-9381
+SciPostPhys	C	ScPP	10\.21468/scipostphys\.	*:4	物理研究与开放同行评议	https://scipost.org/SciPostPhys/
+ApJ	C	ApJ	10\.3847/1538-4357/	*:12	天体物理观测、模拟与解释	https://journals.aas.org/scope-statements/
+ApJS	C	ApJS	10\.3847/1538-4365/	*:6	系统性研究、数据集、星表与方法	https://journals.aas.org/scope-statements/
+AJ	C	AJ	10\.3847/1538-3881/	*:6	天文测量、观测与分析技术	https://journals.aas.org/scope-statements/
+PSJ	C	PSJ	10\.3847/psj/|10\.3847/2632-3338/	*:4	行星科学	https://journals.aas.org/scope-statements/
+A&A	C	A&A	10\.1051/0004-6361/	*:10	天文学与天体物理学	https://nestor.aanda.org/
+MNRAS	C	MNRAS	10\.1093/mnras/	*:10	观测与理论天体物理	https://academic.oup.com/mnras/pages/About
+PASJ	C	PASJ	10\.1093/pasj/	*:4	天文观测与理论	https://academic.oup.com/pasj
+PRA	C	PhRvA	10\.1103/physreva\.	*:6	原子、分子、光学与量子信息	https://journals.aps.org/pra/about
+PRB	C	PhRvB	10\.1103/physrevb\.	*:6	凝聚态与材料物理	https://journals.aps.org/prb/about
+PRC	C	PhRvC	10\.1103/physrevc\.	*:6	核物理	https://journals.aps.org/prc/about
+PRE	C	PhRvE	10\.1103/physreve\.	*:6	统计、非线性、软物质与复杂系统	https://journals.aps.org/pre/about
+PRR	C	PhRvR	10\.1103/physrevresearch\.	*:6	跨物理分支的原创研究	https://journals.aps.org/prresearch/about
+PRApplied	C	PhRvP	10\.1103/physrevapplied\.	*:4	应用物理与器件	https://journals.aps.org/prapplied/about
+PRMaterials	C	PhRvM	10\.1103/physrevmaterials\.	*:4	材料研究	https://journals.aps.org/prmaterials/about
+PRFluids	C	PhRvF	10\.1103/physrevfluids\.	*:4	流体动力学	https://journals.aps.org/prfluids/about
+PRAB	C	PhRvS	10\.1103/physrevaccelbeams\.	*:4	加速器与束流物理	https://journals.aps.org/prab/about
+NJP	C	NJPh	10\.1088/1367-2630/	*:4	物理综合研究	https://iopscience.iop.org/journal/1367-2630
