@@ -34,7 +34,10 @@ BIB = re.compile(r"(?im)^\s*(?:(?:[0-9IVX]+[. ]+)?references|bibliography|"
 SECTION = re.compile(r"(?i)^(?:[IVX\d]+[.\s]+)?(?:abstract|introduction|background|summary)\b")
 STOP = re.compile(r"(?im)^\s*(?:\[[0-9]{1,3}\]\s+[A-Z]\.|[A-Z][a-z]{2,}, [A-Z]\.).{0,90}$")
 NAMES = re.compile(r"(?i)\b(?:research council|observatory of|univ\.|fellowship|national laboratory|"
-                  r"research foundation|sponsored|grant(?:s)? (?:no|number)|funded by|supported by (?:the|a grant)|"
+                  r"research foundation|sponsored|grants?|funded by|financially|funding|supported by (?:the|a grant)|"
+                  r"personal communication|campus cluster|postal code|c/o |street|road|universities|science foundation|"
+                  r"office of (?:nuclear|science)|science user facility|mission directorate|data centre|user facility|"
+                  r"provided by (?:the )?(?:NASA|ESA)|acknowledge|contract no|computing resources|sciences council|"
                   r"we thank|financial support|all rights|electronic address|corresponding author|"
                   r"available at|data availability)\b")
 
@@ -63,6 +66,8 @@ def clean(s):
     s=unicodedata.normalize("NFKC",s)
     s=re.sub(r"(?<=[a-z])-\s*\n\s*(?=[a-z])","",s)
     s=LOCATOR.sub("work",s)
+    s=re.sub(r"(?i)laboratories \([^)]{1,65}\)", "laboratories",s)
+    s=re.sub(r"(?i)by the (?:[A-Z][a-z]+ )?collaboration", "by the collaboration",s)
     s=re.sub(r"\b[A-Z][a-z]{2,}(?:[- ][A-Z][a-z]{2,}){0,2} (?:and|&) [A-Z][a-z]{2,} \(\d{4}[a-z]?\)",
              "[ref]",s)
     s=re.sub(r"(?i)\b(?:astronomy & astrophysics|physical review(?: letters)?|physics letters)\b","",s)
@@ -83,7 +88,7 @@ def identity(meta):
 
 
 def usable(s,title,names):
-    if not s or BLOCK.search(s) or NOISE.search(s) or NAMES.search(s) or JOURNAL.search(s):
+    if not s or re.search(r"\b(?:Nature|Science)\b", s) or BLOCK.search(s) or NOISE.search(s) or NAMES.search(s) or JOURNAL.search(s):
         return False
     if len(title)>=14 and title.casefold() in s.casefold():
         return False
