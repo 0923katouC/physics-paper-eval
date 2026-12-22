@@ -1,0 +1,70 @@
+# 为何同一篇文章补读正文后会改变评价
+
+从预先选出的 24 篇长正文中，挑出三项可以直接检查的物理判断。选例时已经读过首评的短、长材料和评语，尚未核对本轮期刊标签。它们用于解释分数为什么可能改变。统计口径覆盖全部 24 篇，不能拿这三个例子估计所有论文的缺陷比例。
+
+{{SCORES}}
+
+表中每格都是同一篇文章的“短材料分 → 长材料分”，分数保留一位小数。只增加正文证据，不额外加分。先前匿名材料仍可能被认出，长短对照不具有不同评阅者之间的独立性。
+
+## 强透镜推断　残差的定义决定梯度的符号
+
+[首版第 3 页](https://arxiv.org/pdf/{{LENS}}v1#page=3)将观测图像记作 $\mathbf{x}_{\mathrm{O}}$，将物理模型给出的图像记作 $\mathbf{M}(\boldsymbol{\eta})$，其中 $\boldsymbol{\eta}$ 为待估参数。论文从噪声图像学习噪声概率密度 $Q$ 的对数梯度。这里的 $Q$ 是概率密度。给定观测后，按该文式（2）定义残差和似然
+
+$$
+\mathbf{r}(\boldsymbol{\eta})=\mathbf{x}_{\mathrm{O}}-\mathbf{M}(\boldsymbol{\eta}),
+\qquad L(\boldsymbol{\eta})=Q\bigl(\mathbf r(\boldsymbol{\eta})\bigr).
+$$
+
+固定观测图像，假定噪声密度不另依赖模型参数，且 $Q$ 在所考察残差处为正、可微。定义 $\mathbf s(\mathbf r)=\nabla_{\mathbf r}\log Q(\mathbf r)$，物理模型的雅可比矩阵元素为 $J_{ij}=\partial M_i/\partial\eta_j$。残差对参数的偏导数是 $-J_{ij}$。按分量应用链式法则，
+
+$$
+\frac{\partial\log L}{\partial\eta_j}
+=\sum_i\frac{\partial\log Q}{\partial r_i}\frac{\partial r_i}{\partial\eta_j}
+=-\sum_i s_i(\mathbf r)J_{ij}.
+$$
+
+因此，以列向量表示梯度时有 $\nabla_{\boldsymbol{\eta}}\log L=-J^{\mathsf T}\mathbf s$。[首版第 4 页式（6）](https://arxiv.org/pdf/{{LENS}}v1#page=4)使用了正号，并在附近把噪声梯度与模型雅可比相乘。按前文的定义，漂移项少了一个负号。
+
+取标量模型 $M(\eta)=\eta$，令噪声服从标准差为 0.5 的零均值高斯分布。固定观测为 1，取 $\eta=0.3$。此时残差为 0.7，噪声对数梯度为 $-0.7/0.5^2=-2.8$。对模型参数求导则给出 $+2.8$。用步长 $10^{-5}$ 作中心差分，得到 [2.8000000000028](../results/paired/gradient_example.csv)。
+
+这个问题影响按首版印刷公式直接复写的采样步。若程序采用相反的残差、负的对数梯度，或自动对参数求导，实际实现仍可能给出正确方向。这里没有据此判定实验代码和整篇结果失效。评价应区分学习真实噪声分布的用途、模拟检验本身和正文公式的一致性。
+
+## 量子行走　更大的信息量需要什么读出
+
+[首版式（26）和（27）](https://arxiv.org/pdf/{{WALK}}v1#page=4)研究初始位置局域、内部态绕纵轴旋转的离散量子行走。内部态维数为 $D=2s+1$，$s$ 为自旋量子数。令 $m$ 标记正交的内部态，$\lambda_m$ 是相应旋转生成元的本征值。行走 $t$ 步后，参数 $\theta$ 只进入这些正交分量的相位。取一组一致的相位约定，可写成
+
+$$
+|\psi_\theta(t)\rangle
+=\sum_m\chi_m e^{-it\lambda_m\theta}|mt\rangle_{\mathrm p}\otimes|m\rangle_{\mathrm c},
+\qquad \sum_m|\chi_m|^2=1 .
+$$
+
+$\chi_m$ 为初始内部态振幅，$\mathrm p$ 和 $\mathrm c$ 分别指位置与内部态。量子费舍尔信息给出允许最优测量时的局部参数灵敏度。归一化纯态的量子费舍尔信息为
+
+$$
+H=4\left(\langle\partial_\theta\psi|\partial_\theta\psi\rangle-
+|\langle\psi|\partial_\theta\psi\rangle|^2\right)
+=4t^2\left(\sum_m|\chi_m|^2\lambda_m^2-
+\left[\sum_m|\chi_m|^2\lambda_m\right]^2\right).
+$$
+
+对自旋 $s$ 旋转，本征值在 $[-s,s]$ 之间。等权占据两个端点时，第二项为零，第一项达到 $s^2$。因此 $H_{\max}=(D-1)^2t^2$。如果仅把二维旋转嵌入高维空间，起作用的最大和最小本征值仍为 $\pm 1/2$，最大值只剩 $t^2$。这与[首版式（30）至（35）](https://arxiv.org/pdf/{{WALK}}v1#page=5)一致。
+
+只测位置时，对内部态求迹，位置概率为 $|\chi_m|^2$，与 $\theta$ 无关，经典费舍尔信息为零。[数值核验](../results/paired/walk_example.csv)取 $D=4$、$t=3$，两种编码的联合信息量分别约为 81 和 9。位置读出的计算值均小于 $10^{-13}$。程序还核对了其他三个维数和不同步数。
+
+因而 I3 可肯定的是特定生成元和联合测量允许的增益，V 还须指出可以执行哪种读出。单纯扩大内部维数、保持二维生成元谱宽，或只读出位置，都不能获得同样的参数信息。
+
+## 旋转湍流　同一个标度不能跨越不同基态
+
+[首版第 3 页](https://arxiv.org/pdf/{{FLOW}}v1#page=3)将大尺度雷诺数定义为 $R_h=U/(\mu L)$。这里 $U$ 是速度尺度，$L$ 是长度尺度，$\mu$ 是线性摩擦率。用 $\mathrm{Ro}_c$ 表示失稳阈值对应的罗斯贝数。对[固定振幅的振荡流对照](https://arxiv.org/pdf/{{FLOW}}v1#page=9)，摩擦只进入扰动方程。增长率与阻尼率的量级平衡给出
+
+$$
+(U/L)\,\mathrm{Ro}_c\sim\mu,
+\qquad \mathrm{Ro}_c\sim R_h^{-1}.
+$$
+
+[第 10 至 11 页的比较](https://arxiv.org/pdf/{{FLOW}}v1#page=11)指出，摩擦还会使湍流基态中的大涡分裂，改变稳定性，因而出现偏离。短材料中已经有振荡流的提示，长正文进一步明确了固定振幅条件和湍流偏离的原因。保留原有标度关系时，必须同时保留这些前提。
+
+## 核对范围
+
+本页只对上述首版公式和前提负责。审阅者另行做了[两项可运行的一致性检查](../paired/physics_checks.py)。没有重新训练神经网络、重做观测数据拟合、重跑完整数值流体模拟或给这些论文的当前版本补分。[完整长短材料对照](../results/paired/long.csv)保留首评、复测以及可定位的原始判断。

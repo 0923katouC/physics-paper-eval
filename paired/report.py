@@ -224,6 +224,8 @@ def report(t,notes,demo=False):
             <p>各领域每组预选一篇。在同一次评阅末尾增加正文和附录，仍按七项评分。平均变化为长材料减短材料。两列命中数都只计长短均能评分的文章。</p>"""+
             table(["轮次与版本","有分","绝对差中位数","平均变化","短篇命中","长篇命中"],long_rows,"dense")+
             """<p class="accent">两次独立上下文使用同一模型家族，仍可能共有知识和偏差。长正文重读还可能保留对前文的记忆。这些结果不等同于独立研究者之间的一致性。</p>""")
+    from levels.report import extra
+    extra(add,t,notes,demo)
     case_html=""
     for d in notes.get("cases",[]):
         assert d["url"].startswith("https://arxiv.org/")

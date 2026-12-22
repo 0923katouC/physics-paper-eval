@@ -1,0 +1,2 @@
+observed,model,noise_sd,step,finite_difference,chain_rule,noise_gradient
+1.0,0.3,0.5,1e-05,2.8000000000028,2.8,-2.8
