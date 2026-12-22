@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from paired.draw import SEED, TABLE, OUT, ROOT, HERE, checked, save, engines
+from paired.draw import TABLE, OUT, ROOT, HERE, checked, save, engines
 from paired.model import softmax, train_predict
-from paper_eval.catalog import DATA, RESULTS, file_hash, rows, write
+from paper_eval.catalog import RESULTS, file_hash, rows, write
 from paper_eval.matched import tokens, logits
 from paired.prompt import ANCHOR, PUBLISHED, ORIGINAL
 from paired.review_audit import validate_reviews
@@ -24,10 +24,11 @@ def safe_csv(path,data):
 
 
 def signature(engine):
-    files=([TABLE/n for n in ["readers.json","masked.csv","packets.csv","draw.json","training.csv","queries.csv","topic_counts.json",
+    files=([TABLE/n for n in ["readers.json","inputs.csv","masked.csv","packets.csv","draw.json","training.csv","queries.csv","topic_counts.json",
                                engine+"_ratings.csv",engine+"_review.json"]]+
            [HERE/n for n in ["draw.py","design.csv","reading-instructions.zh.md","evidence.py","readers.py","worksheet.py","model.py",
-                              "freeze.py","review_audit.py","prompt.py"]]+
+                              "freeze.py","review_audit.py","prompt.py","statistics.py","analyze.py",
+                              "diagnostics.py","journals.py","quality.py"]]+
            [ROOT/p for p in ["docs/paired-protocol.zh.md","docs/paired-readers.zh.md","docs/paired-replication.zh.md","data/journals.tsv",
                              "paper_eval/score.py","paper_eval/rubric.json","paper_eval/catalog.py",
                              "paper_eval/matched.py","results/matched/topics.json","scripts/cards.py"]]+

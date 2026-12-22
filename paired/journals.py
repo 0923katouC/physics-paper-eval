@@ -3,12 +3,10 @@
 The unit for a contrast is a pair of papers in the same primary category.
 No publication label is used to choose or change a score.
 """
-from collections import Counter
 from itertools import combinations
-import math
 import numpy as np
 from paired.draw import BATCHES, OUT, engines
-from paired.statistics import bootstrap, interval, row_with_intervals
+from paired.statistics import bootstrap, row_with_intervals
 from paper_eval.catalog import CLASS, rows, write
 
 FOCUS=(("PRL","PRD"),("PRL","JHEP"),("PRL","JCAP"),("PRL","PRB"),

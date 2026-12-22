@@ -14,3 +14,6 @@ private/
 .env
 
 !docs/report.zh.pdf
+
+!docs/paired-report.zh.pdf
+!results/paired/figures/*/*.pdf

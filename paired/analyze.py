@@ -47,6 +47,13 @@ def read(engine):
     assert len(registration)==len(train+label)==936
     assert all(len({r[k] for r in train+label})==936 for k in ("id","doi","blind"))
     assert all(r["year"]=="2023" and r["split"]=="holdout" for r in label)
+    errata=TABLE/"errata.csv"
+    if errata.exists():
+        for correction in rows(errata):
+            if correction["reader"]!=engine:continue
+            row=grades[correction["code"],correction["arm"]]
+            assert row["evidence"]==correction["before"] and row["order"]==correction["order"]
+            row["evidence"]=correction["after"]
     a=[]
     for r in train+label:
         b=r["blind"]

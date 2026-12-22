@@ -24,8 +24,11 @@ def validate_reviews(engine):
     denom=Counter()
     distinct=set()
     ordinal={arm:sequence(engine+"-"+arm,list(packets)) for arm in BATCHES}
+    fixed={r["arm"]:r for r in rows(TABLE/"inputs.csv") if r["reader"]==engine}
     for arm,expected in zip(BATCHES,(OLD,NEW,file_hash(ANCHOR)),strict=True):
-        assert expected==report["arms"][arm]["prompt_sha256"]
+        assert expected==report["arms"][arm]["prompt_sha256"]==fixed[arm]["rubric_sha256"]
+        assert report["arms"][arm]["input_sha256"]==fixed[arm]["material_sha256"]
+        assert report["arms"][arm]["n"]==int(fixed[arm]["n"])==960
     for r in rows(source):
         assert r["reader"]==engine
         arm,code=r["arm"],r["code"]
