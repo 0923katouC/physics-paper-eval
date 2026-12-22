@@ -24,10 +24,10 @@ const out = process.argv[3];
   assert.equal(await page.locator('#scopeTable tr').count(),2);
   const answer=await page.evaluate(()=>{
     let checked=0,bad=[];
-    for (const model of ['codex','repeat'].filter(k=>k in db)){
+    for (const model of ['codex','repeat','levels'].filter(k=>k in db)){
       source=db[model];
       for(const r of source.records){
-        for (const a of db.arms){
+        for (const a of source.arms){
           const item=r[a];if(!item.q)continue;
           const evaln=numberAt(item.values.map(Number),a);
           checked++;
@@ -77,6 +77,24 @@ const out = process.argv[3];
   await page.locator('#next').click();
   assert.ok((await page.textContent('#resultCount')).includes('第 7 至'));
   await page.locator('#prev').click();
+  if(await page.locator('option[value=levels]').count()){
+    await page.selectOption('#reader','levels');
+    assert.equal(await page.textContent('#testYear'),'2022');
+    await select('single');
+    assert.equal(await page.inputValue('#arm'),'level');
+    await page.locator('#demo').click();
+    assert.equal(await page.textContent('#q'),'75.0');
+    await page.locator('#inS').fill('7');
+    assert.equal(await page.textContent('#q'),'—');
+    await select('cases');
+    assert.ok((await page.textContent('#resultCount')).includes('480 篇'));
+    await page.locator('button[data-open="level"]').first().click();
+    assert.ok((await page.inputValue('#inS'))<=6);
+    await page.selectOption('#arm','old');
+    assert.ok((await page.inputValue('#inS'))>6||!(await page.inputValue('#inS')));
+    await page.selectOption('#reader','codex');
+    assert.equal(await page.textContent('#testYear'),'2023');
+  }
   if(out)fs.mkdirSync(out,{recursive:true});
   for (const width of [1120,768,390,320]){
     await page.setViewportSize({width,height:910});

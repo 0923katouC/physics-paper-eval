@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>物理与天文论文评价 · 同篇盲测对照</title>
 <style>
-:root{--ink:#101c26;--accent:#173f67;--line:#bac8d6;--soft:#f0f5f8;--note:#344e65;--old:#164780;--new:#684092;--anchor:#a43824}
+:root{--ink:#101c26;--accent:#173f67;--line:#bac8d6;--soft:#f0f5f8;--note:#344e65;--old:#164780;--new:#684092;--anchor:#a43824;--level:#a43824}
 *{box-sizing:border-box}
 body{font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:white;margin:0;font-variant-numeric:tabular-nums}
 main{max-width:1120px;padding:26px 34px 40px;margin:auto}header{padding:16px 0 24px;border-top:3px solid var(--accent);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}h1,h2,h3,p{margin:0}
@@ -43,17 +43,18 @@ td,th{padding:7px 5px;font-size:14px}.metrics{padding:10px}.metrics small{font-s
 <body>
 <main>
 <header><div><div class="brand">PHYSICS PAPER EVAL　 /　 PAIRED TEST</div><h1>物理与天文论文评价</h1></div>
-<label id="readerLabel"><span>评分与校准来自同一组评阅</span><select id="reader"><option value="codex">独立首评</option><option value="repeat">独立重评</option></select></label>
+<label id="readerLabel"><span>检验样本与评阅轮次</span><select id="reader"><option value="codex">2023 · 独立首评</option><option value="repeat">2023 · 独立重评</option><option value="levels">2022 · 物理成果分级</option></select></label>
 </header>
 <nav aria-label="查看内容">
 <button data-show="overall" aria-pressed="true">版本比较</button><button data-show="byfield" aria-pressed="false">分领域</button><button data-show="byjournal" aria-pressed="false">分期刊</button><button data-show="single" aria-pressed="false">单篇试算</button><button data-show="cases" aria-pressed="false">逐篇核对</button>
 </nav>
 <section id="overall">
-<p class="lead">同一批首版材料，三份完整提示词分别评分。2020 年校准，2023 年检验。</p>
-<p class="note">原版与证据分档版沿用原学术权重。v2.1 提高知识增量权重。三版各自按七项计算初评分，使用相同的概率校准方法。</p>
+<p class="lead">同一批首版材料，三份完整提示词分别评分。2020 年校准，<span id="testYear">2023</span> 年检验。</p>
+<p class="note">原版与<span class="trialName">证据分档</span>版沿用原学术权重。v2.1 提高知识增量权重。三版各自按七项计算初评分，使用相同的概率校准方法。</p>
+<p id="extensionInfo" class="explain" hidden>本页为 480 篇新论文上的额外检验。分级版要求先选证据等级，再按固定表转换七个分项。三个版本均由新的评阅者重读。不同年份的命中数不直接相减。</p>
 <div class="wide"><table><thead><tr><th>提示词</th><th>两组命中</th><th>准确率</th><th>组间中位数差</th><th>同分类 AUC</th><th>对数损失</th></tr></thead><tbody id="summary"></tbody></table></div>
 <figure class="chart" id="plotD"></figure>
-<p class="note">三列依次为原版、v2.1、证据分档版。横轴是首版初评分，纵轴是本组分数不超过该分值的比例。两条曲线相距越远，两个期刊组的分布越容易辨认。</p>
+<p class="note">三列依次为原版、v2.1、<span class="trialName">证据分档</span>版。横轴是首版初评分，纵轴是本组分数不超过该分值的比例。两条曲线相距越远，两个期刊组的分布越容易辨认。</p>
 <div class="details">
 <div><h3>分数有多集中</h3><table><thead><tr><th>版本</th><th>第 10 至 90 百分位</th><th>最密 10 分占比</th></tr></thead><tbody id="narrow"></tbody></table></div>
 <div><h3>判断依据</h3><p id="baseInfo"></p><p class="note">AUC 衡量同一主分类内从两组各取一篇，A 或 B 组论文得分较高的比例，平分算半。对数损失越低越好，高置信度的错误会受到更大惩罚。</p></div></div>
@@ -64,23 +65,24 @@ td,th{padding:7px 5px;font-size:14px}.metrics{padding:10px}.metrics small{font-s
 <p class="note">左侧为 A 或 B 组减 C 组的原分中位数差。右侧为同一主分类内的排序能力。线段为固定校准组的配对重抽 95% 区间。</p>
 <figure class="chart" id="plotF"></figure>
 <div class="bar"><label><span>表格指标</span><select id="fieldMetric"><option value="within_auc">同分类 AUC</option><option value="gap">组间中位数差</option><option value="accuracy">两组准确率</option><option value="loss">对数损失</option><option value="dense_share">最密 10 分占比</option></select></label></div>
-<div class="wide"><table><thead><tr><th>领域</th><th>共同可评分数</th><th>原版</th><th>v2.1</th><th>证据分档</th><th>查原文</th></tr></thead><tbody id="fieldTable"></tbody></table></div>
+<div class="wide"><table><thead><tr><th>领域</th><th>共同可评分数</th><th>原版</th><th>v2.1</th><th class="trialName">证据分档</th><th>查原文</th></tr></thead><tbody id="fieldTable"></tbody></table></div>
 <p class="note">每个方向计划 40 篇。小领域的区间较宽，逐领域的排名仅作诊断。</p>
 </section>
 <section id="byjournal" hidden>
 <h2>34 刊的原分分布</h2>
 <p class="note">每一行对应同一本期刊。点为中位数，线段为第 25 至 75 百分位，括号中为三版均有分的篇数。三列共用同一坐标范围。</p>
 <figure class="chart" id="plotJ"></figure>
-<div class="wide"><table><thead><tr><th>刊名</th><th>分组</th><th>篇数</th><th>原版</th><th>v2.1</th><th>证据分档</th><th>查原文</th></tr></thead><tbody id="journalTable"></tbody></table></div>
-<h3>同一主分类内的三刊选择</h3>
+<div class="wide"><table><thead><tr><th>刊名</th><th>分组</th><th>篇数</th><th>原版</th><th>v2.1</th><th class="trialName">证据分档</th><th>查原文</th></tr></thead><tbody id="journalTable"></tbody></table></div>
+<div id="scopeArea"><h3>同一主分类内的三刊选择</h3>
 <p class="note">这部分使用另外抽取的 144 篇。物理三刊为 PRD、JHEP 和 JCAP。天文三刊为 ApJ、A&amp;A 和 MNRAS。每个主分类各刊等额。均匀猜测的首选期望为 33.3%。</p>
-<div class="wide"><table><thead><tr><th>样本</th><th>原版</th><th>v2.1</th><th>证据分档</th><th>仅主题</th></tr></thead><tbody id="scopeTable"></tbody></table></div>
+<div class="wide"><table><thead><tr><th>样本</th><th>原版</th><th>v2.1</th><th class="trialName">证据分档</th><th>仅主题</th></tr></thead><tbody id="scopeTable"></tbody></table></div></div>
 </section>
 <section id="single" hidden>
 <p class="note">先用对应提示词独立判断七个分项。权重与校准参数均随版本改变。便于观察纯粹更换权重的影响，下方也会按另一套权重计算同一行分项。</p>
 <div class="details">
 <div><div class="bar"><label><span>评阅时使用的整套提示词</span><select id="arm"><option value="old">原版</option><option value="new">v2.1</option><option value="anchor">证据分档版</option></select></label></div>
-<table><thead><tr><th>评分项</th><th>原权重</th><th>输入分</th></tr></thead><tbody id="inputs"></tbody></table>
+<table><thead><tr><th>评分项</th><th>原权重</th><th id="itemType">输入分</th></tr></thead><tbody id="inputs"></tbody></table>
+<p class="explain" id="mapping" hidden>证据等级 0、1、2、3、4、5、6 分别换算为 0、25、45、60、75、90、100 分。请按提示词核对每项的物理条件。</p>
 <div class="row compact"><button id="reset">清空</button><button id="demo">七项均 80 的算例</button></div>
 <p class="note">前序差异 I1 和独立需求 H 未作外部核查。初评分须七项齐全。零分与空白分别处理。</p></div>
 <div>
@@ -91,7 +93,7 @@ td,th{padding:7px 5px;font-size:14px}.metrics{padding:10px}.metrics small{font-s
 <p class="note">百分位按 2020 年同版评分的校准组计算，平分各计一半。留出样本中的邻近分数只用于事后说明。</p></div>
 </div></div></section>
 <section id="cases" hidden>
-<p class="note">收录 2023 年主组 480 篇和同层三刊组 144 篇。保留弃评与全部错例。链接指向首版正文和正式出版记录。主组的分组预测与三刊组的刊名首选使用不同分母。</p>
+<p class="note"><span id="casePanel">收录 2023 年主组 480 篇和同层三刊组 144 篇。</span>保留弃评与全部错例。链接指向首版正文和正式出版记录。主组的分组预测与三刊组的刊名首选使用不同分母。</p>
 <div class="bar"><label><span>样本</span><select id="cohort"><option value="main">两组定位</option><option value="scope">同层三刊</option></select></label>
 <label><span>方向</span><select id="field"></select></label><label><span>期刊</span><select id="journal"></select></label>
 <label><span>三版判断</span><select id="decision"><option value="all">全部</option><option value="split">预测不同</option><option value="wrong">原版未命中</option><option value="gain">分档版改对</option><option value="lose">分档版改错</option><option value="skip">有弃评</option></select></label>
@@ -104,7 +106,7 @@ td,th{padding:7px 5px;font-size:14px}.metrics{padding:10px}.metrics small{font-s
 <script>
 "use strict";
 const $=id=>document.getElementById(id),db=JSON.parse($("data").textContent);
-const titles={old:"原版",new:"v2.1",anchor:"证据分档",topic:"仅主题"};
+const titles={old:"原版",new:"v2.1",anchor:"证据分档",level:"物理成果分级",topic:"仅主题"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const asNum=(v,n=1)=>v===""||v==null?"—":Number(v).toFixed(n),asPct=v=>v===""||v==null?"—":asNum(100*Number(v))+"%";
 const tr=cells=>"<tr>"+cells.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
@@ -119,6 +121,19 @@ function show(id){
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.show));
 function overview(){
+ const grades=source===db.levels;
+ db.arms=source.arms;
+ document.querySelectorAll(".trialName").forEach(e=>e.textContent=titles[db.arms[2]]);
+ $("testYear").textContent=grades?"2022":"2023";
+ $("extensionInfo").hidden=!grades;
+ $("casePanel").textContent=grades?"收录 2022 年 480 篇新检验文章。":"收录 2023 年主组 480 篇和同层三刊组 144 篇。";
+ $("scopeArea").hidden=grades;
+ $("cohort").options[1].disabled=grades;
+ if(grades)$("cohort").value="main";
+ const third=$("arm").options[2];
+ third.value=db.arms[2];third.text=titles[db.arms[2]]+"版";
+ $("decision").querySelector('[value=gain]').textContent=titles[db.arms[2]]+"改对";
+ $("decision").querySelector('[value=lose]').textContent=titles[db.arms[2]]+"改错";
  const data=db.arms.map(a=>source.metrics.find(r=>r.sample==="common"&&r.arm===a));
  $("summary").innerHTML=data.map(r=>tr([titles[r.arm],r.correct+"/"+r.n,asPct(r.accuracy),asNum(r.gap,2),asNum(r.within_auc,3),asNum(r.loss,4)])).join("");
  $("narrow").innerHTML=data.map(r=>tr([titles[r.arm],asNum(r.p10)+" 至 "+asNum(r.p90),asPct(r.dense_share)])).join("");
@@ -130,7 +145,7 @@ function overview(){
   const vals=db.arms.map(a=>source.dist.find(r=>r.group===j&&r.arm===a));
   return tr([esc(j),db.labels[j],vals[0].n,...vals.map(r=>asNum(r.median)),'<button data-journal="'+esc(j)+'">核对</button>']);
  }).join("");
- $("scopeTable").innerHTML=["物理三刊","天文三刊"].map(pool=>tr([pool,...[...db.arms,"topic"].map(a=>{
+ if(!grades)$("scopeTable").innerHTML=["物理三刊","天文三刊"].map(pool=>tr([pool,...[...db.arms,"topic"].map(a=>{
    const r=source.scope.find(v=>v.group===pool&&v.arm===a);
    return r.correct+"/"+r.n+"　"+asPct(r.accuracy);
  })])).join("");
@@ -149,7 +164,9 @@ function qscore(v,ver){
  const w=db.weights[ver];
  return db.leaves.reduce((s,k,i)=>s+w[k]*v[i],0)/db.leaves.reduce((s,k)=>s+w[k],0);
 }
+function convert(v,r){return r==="level"?v.map(item=>db.grades[item]):v}
 function numberAt(v,r){
+ v=convert(v,r);
  const q=qscore(v,type(r)),m=source.models[r],z=m.score,ref=m.reference;
  const p=1/(1+Math.exp(-z.intercept-z.coef[0]*(q-z.center[0])/z.scale[0]));
  const per=100*ref.reduce((s,x)=>s+(x<q-1e-10?1:Math.abs(q-x)<1e-10 ? .5 : 0),0)/ref.length;
@@ -162,11 +179,16 @@ function setInputs(v){
 function recalc(){
  const a=$("arm").value, ver=type(a);
  db.leaves.forEach(k=>$("wt"+k).textContent=db.weights[ver][k]+"%");
+ const grade=a==="level";
+ $("itemType").textContent=grade?"输入等级":"输入分";
+ $("mapping").hidden=!grade;
+ $("demo").textContent=grade?"七项均 4 级的算例":"七项均 80 的算例";
  const ele=db.leaves.map(k=>$("in"+k));
+ ele.forEach(e=>e.max=grade?"6":"100");
  const good=ele.every(e=>e.validity.valid&&e.value!=="");
  $("detail").hidden=!good;
- if(!good){for (const k of ["q","percentile","prob"])$(k).textContent="—";$("missing").textContent="请填齐七个 0 至 100 的整数。";return}
- const v=ele.map(e=>e.valueAsNumber),{q,p,per,ref}=numberAt(v,a),alt=qscore(v,ver==="v1"?"v2":"v1");
+ if(!good){for (const k of ["q","percentile","prob"])$(k).textContent="—";$("missing").textContent=grade?"请逐项输入 0 至 6 的整数等级。":"请填齐七个 0 至 100 的整数。";return}
+ const v=ele.map(e=>e.valueAsNumber),{q,p,per,ref}=numberAt(v,a),alt=qscore(convert(v,a),ver==="v1"?"v2":"v1");
  $("q").textContent=asNum(q);
  $("prob").textContent=asNum(100*p);
  $("percentile").textContent=asNum(per);
@@ -180,8 +202,13 @@ function recalc(){
 }
 $("inputs").innerHTML=db.leaves.map(k=>tr(['<span class="numeral">'+k+"</span>"+esc(db.weights.labels[k]),'<span id="wt'+k+'"></span>','<input type="number" id="in'+k+'" min="0" max="100" step="1" aria-label="'+esc(db.weights.labels[k])+'">'])).join("");
 $("inputs").oninput=()=>{loaded=null;recalc()};
-$("arm").onchange=()=>{loaded=null;recalc()};
-$("demo").onclick=()=>{loaded=null;setInputs(db.leaves.map(()=>80))};
+$("arm").onchange=()=>{
+ const a=$("arm").value,wasGrade=$("inS").max==="6";
+ if(loaded){const r=source.records.find(t=>t.id===loaded);if(r){setInputs(r[a].values);return}}
+ loaded=null;
+ if((a==="level")!==wasGrade)setInputs([]);else recalc();
+};
+$("demo").onclick=()=>{loaded=null;setInputs(db.leaves.map(()=>$("arm").value==="level"?4:80))};
 $("reset").onclick=()=>{loaded=null;setInputs([])};
 function optionsForGroup(){
  const sub=source.records.filter(r=>r.panel===$("cohort").value);
@@ -237,7 +264,10 @@ document.body.addEventListener("click",e=>{
  }
 });
 $("reader").onchange=()=>{
- source=db[$("reader").value];overview();optionsForGroup();page=0;cases();
+ const different=(source===db.levels)!==($("reader").value==="levels");
+ source=db[$("reader").value];overview();optionsForGroup();page=0;
+ if(different){loaded=null;$("decision").value="all";$("query").value="";$("arm").value=db.arms[2];$("demo").click()}
+ cases();
  if(loaded){const item=source.records.find(r=>r.id===loaded);setInputs(item[$("arm").value].values)}
  else recalc();
 };

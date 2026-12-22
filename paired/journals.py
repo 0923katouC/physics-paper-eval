@@ -14,7 +14,7 @@ FOCUS=(("PRL","PRD"),("PRL","JHEP"),("PRL","JCAP"),("PRL","PRB"),
        ("ApJL","MNRAS"),("ApJL","A&A"),("PRX","PRL"))
 
 
-def matched(sample,j,k,engine):
+def matched(sample,j,k,engine,arms=BATCHES):
     primary=sorted({r["category"] for r in sample if r["journal"]==j}&
                    {r["category"] for r in sample if r["journal"]==k})
     if not primary:return [],[]
@@ -27,7 +27,7 @@ def matched(sample,j,k,engine):
     desc=dict(reader=engine,pair=j+"/"+k,first_class=CLASS[j],second_class=CLASS[k],
               categories=" ".join(primary),n_first=int(y.sum()),n_second=int((~y).sum()),
               limited_support=int(min(y.sum(),(~y).sum())<8))
-    for arm in BATCHES:
+    for arm in arms:
         x=np.asarray([float(r[arm+"_q"]) for r in a])
         pairs=0
         common=np.zeros(len(w))
@@ -47,7 +47,7 @@ def matched(sample,j,k,engine):
         stats.append(row_with_intervals(dict(**desc,arm=arm,pairs=pairs,median_first=np.median(x[y]),
                                               median_second=np.median(x[~y])),agg))
     contrast=[]
-    for base,arm in combinations(BATCHES,2):
+    for base,arm in combinations(arms,2):
         diff={k:z-differences[base][k] for k,z in differences[arm].items()}
         contrast.append(row_with_intervals(dict(**desc,arm=arm,reference=base),diff))
     return stats,contrast

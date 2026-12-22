@@ -17,3 +17,4 @@ private/
 
 !docs/paired-report.zh.pdf
 !results/paired/figures/*/*.pdf
+!results/levels/figures/*.pdf
