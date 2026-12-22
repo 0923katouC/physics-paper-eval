@@ -1,21 +1,39 @@
 # Physics Paper Eval · 物理与天文论文评价
 
-**首版内容分可以帮助判断期刊定位。要判断一项研究究竟改变了什么，还要逐条核对物理命题和后续证据。** 本项目提供中文评阅提示词、离线计算器、三轮遮蔽测试的数据与复算代码。
+**当前推荐 v2.2**，恢复原学术权重，保留 v2.1 对 15 类物理与天文问题的细化。发表时贡献、当前价值、可信度和核心命题状态分别报告。
 
-[**版本下载**](https://github.com/0923katouC/physics-paper-eval/releases) · [**完整提示词 v2.1**](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/prompts/physics-paper-eval-v2.1.txt) · [**十页测试报告**](docs/report.zh.pdf) · [**下载离线计算器**](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/calculator.html) · [**1,289 篇逐篇记录**](results/all_papers.csv)
+[**下载最终版提示词**](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/prompts/physics-paper-eval-v2.2.txt) · [**两轮盲测与分领域表**](docs/paired-results.zh.md) · [分项权重](docs/weights.zh.md) · [版本下载](https://github.com/0923katouC/physics-paper-eval/releases)
 
-## 先按任务选择材料
+## 使用最终版
 
-| 任务 | 使用方法 |
-|---|---|
-| 评价单篇论文 | 将[完整提示词](prompts/physics-paper-eval-v2.1.txt)和论文一起提交，写明版本与问题。分别评发表时贡献、当前价值、可信度，并逐条判断核心命题。 |
-| 严格盲评 | 评分人只接收[匿名初读规则](prompts/blind.zh.md)及去标识的首版正文节选。先保存分项、页码、结论和风险标记，预测阶段再加入主分类。 |
-| 推断期刊 | 按[两阶段预测说明](prompts/predict.zh.md)选择历史频率、指定两刊或同方向四刊。将 `calculator.html` 保存后在浏览器打开即可，计算无需联网。 |
-| 复核结果 | 从[分项均值](results/item_means.csv)、[逐刊与细分方向](docs/atlas.zh.md)进入逐篇记录。计算器内置 951 篇待测论文，可筛选错例并代入分数。 |
+单篇评价时，将[完整提示词](prompts/physics-paper-eval-v2.2.txt)与论文一起提交，写明受评版本和问题。严格盲评时仅提交[匿名初读规则](prompts/blind-v2.2.zh.md)和去标识的首版材料，先保存评分与依据，再讨论期刊。
 
-v2.1 沿用[封存的学术评分规则](prompts/physics-review.zh.md)，增加可独立使用的期刊参照表、主题校准和算例。表中有 51 个 arXiv 主分类的历史比例和 8 组两刊参数。四刊主题模型另需配套词表与系数，离线计算器已包含这些数据。
+| 评分项 | 问题重要性 S | 创新性 I | 成果用途 V | 设计 D | 同期需求 H | 清晰度 P |
+|---|---:|---:|---:|---:|---:|---:|
+| v2.2 | 25% | 35% | 20% | 13% | 5% | 2% |
 
-## 三轮测试得到了什么
+创新性内部的前序差异、跨过的障碍、知识增量和成立范围分别为 25%、10%、55%、10%。匿名初读不计 I1、H，权重覆盖率 86.25%。[机读权重](paper_eval/rubric.json)使用 `v1`。三表输入示例为 `python -m paper_eval score examples/v2.2.json`。
+
+## 两轮同篇盲测
+
+两轮各用三个独立的 Codex 上下文评阅同一批 936 篇文章。下表只比较原版与 v2.1 均可评分的 2023 年主组论文。每个主分类中，A 或 B 组与 C 组原定各占一半。两轮共享论文。
+
+| 轮次 | 原版命中 | v2.1 命中 | 原版对数损失 | v2.1 对数损失 |
+|---|---:|---:|---:|---:|
+| 首评 | 336/478 | 336/478 | 0.57592 | 0.58596 |
+| 独立重评 | 335/479 | 337/479 | 0.58571 | 0.58290 |
+
+两轮中完整版本的概率损失差方向相反，95% 区间均含零。单独换成 v2.1 权重，两轮损失均略增。v2.2 据此恢复原权重，本次合并后的提示词未单独重测。2022 年固定等级试验未完成，不计入结论。
+
+[12 个方向对照](results/paired/fields.csv) · [首评逐篇表](results/paired/first-reading.csv) · [重评逐篇表](results/paired/second-reading.csv) · [预设方案](docs/paired-protocol.zh.md) · [统计与分解公式](docs/paired-principles.zh.md)
+
+## v2.1 历史实验与工具
+
+以下 1,289 篇研究、34 刊预测和旧计算器按发布时权重封存。旧计算器的评分与预测都沿用 v2.1 权重，使用 v2.2 时请按最终版第十四节选择历史参照，避免直接套用旧阈值。
+
+[历史提示词](prompts/physics-paper-eval-v2.1.txt) · [原测试报告](docs/report.zh.pdf) · [v2.1 离线计算器](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/calculator.html) · [历史逐篇记录](results/all_papers.csv)
+
+### v2.1 的三轮历史测试
 
 首轮训练组取自 2021–2022 年，338 篇中 335 篇有分。首轮留出、开放抽样和后两轮共 951 篇，949 篇有分。三轮合计取得 **1,289 份互异的首版 PDF，1,284 篇达到初评条件**。年份按 arXiv 首版编号划分。54,404 篇早期摘要用于训练主题模型，单独计数。
 
@@ -39,17 +57,7 @@ v2.1 沿用[封存的学术评分规则](prompts/physics-review.zh.md)，增加�
 
 [追加检验方案](docs/usage-protocol.zh.md) · [分析与物理实例](docs/usage.zh.md) · [158 对引用及正文页码](results/usage.csv)
 
-## 评价的物理依据
-
-完整学术质量权重为问题重要性 22%、创新与知识增量 40%、实际用途 21%、设计适切性 13%、同期需求 2%、清晰度 2%。创新项中的前序差异、克服的障碍、实际增量、成立范围分别占总分 8%、4%、24%、4%。第 4.6 节按 15 类物理问题列出应当核查的证据。
-
-匿名初读统一留空需要独立检索的前序差异与同期需求。七项加权和除以其有效权重 90，得到初评分 $q$。覆盖 90% 指分项权重。对全部样本做的是首版节选初评，完整三表要另行查新和核查证据。
-
-**权重与归一化的结果有明确边界。** 在固定七项重算时，新版及其领域修正的对数损失为 0.4314，旧版及其修正为 0.4295，较低者更好。只考察新版领域修正，改善的区间包含零。保留原分，比较分用于敏感性分析。新版提高实际增量的权重属于学术判断，尚无整套提示词优于旧版的独立对照。
-
-[分项、算例与预测系数](docs/weights.zh.md) · [机读权重](paper_eval/rubric.json) · [领域差异](results/normalization.csv)
-
-## 如何复算
+## 如何复算 v2.1 历史实验
 
 在仓库根目录用 Python 3.11 或更高版本运行。下列算例及封存检查仅依赖标准库。
 
