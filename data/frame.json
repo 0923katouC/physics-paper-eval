@@ -1,0 +1,17 @@
+{
+  "dataset": "Cornell-University/arxiv",
+  "version": 317,
+  "archive_sha256": "ed5ef123cd71880c0151f94e59d35706d5ca1079fa3ef999237b92e02202e0a0",
+  "eligible_sha256": "88f38633fc33dbdf98ddb3fb27e737a0024fa94710bca49c8b5824c687dc0f33",
+  "screen": {
+    "snapshot": 3306384,
+    "2019_24": 1154038,
+    "physics": 421959,
+    "screen_out": 8072,
+    "doi_missing_or_ambiguous": 139056,
+    "single_doi": 274365,
+    "in_catalog": 163116,
+    "duplicate": 466
+  },
+  "seed": "phys-eval-2026-12-v2"
+}
