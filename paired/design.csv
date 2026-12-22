@@ -1,0 +1,27 @@
+field,category,AB,C
+引力与相对论,gr-qc,PRL:20,PRD:10 CQG:4 JCAP:4 JHEP:2
+高能理论与现象,hep-th,PRL:10,JHEP:6 PRD:2 SciPostPhys:2
+高能理论与现象,hep-ph,PRL:10,PRD:4 JCAP:4 JHEP:2
+粒子实验与格点,hep-ex,PRL:12,PRD:4 JHEP:4 EPJC:4
+粒子实验与格点,hep-lat,PRL:8,PRD:4 JHEP:4
+核物理,nucl-ex,PRL:10,PRC:8 PLB:2
+核物理,nucl-th,PRL:10,PRC:8 PLB:2
+宇宙学,astro-ph.CO,PRL:8 ApJL:8 NatAstron:4,JCAP:8 PRD:4 MNRAS:4 A&A:2 ApJ:2
+高能天体物理,astro-ph.HE,Nature:4 NatAstron:4 ApJL:8 PRL:4,ApJ:8 MNRAS:4 A&A:4 JCAP:2 PRD:2
+星系与恒星,astro-ph.GA,Nature:2 NatAstron:2 ApJL:6,ApJ:4 A&A:2 MNRAS:2 ApJS:2
+星系与恒星,astro-ph.SR,Science:2 NatAstron:2 ApJL:6,ApJ:4 A&A:2 MNRAS:2 PASJ:2
+行星与天文仪器,astro-ph.EP,Nature:4 NatAstron:4 ApJL:8,AJ:6 PSJ:4 ApJ:4 A&A:2
+行星与天文仪器,astro-ph.IM,NatAstron:2 ApJL:2,ApJS:2 AJ:2
+凝聚态与材料,cond-mat.mes-hall,Nature:2 PRL:4 PRX:2,PRB:6 PRR:2
+凝聚态与材料,cond-mat.str-el,NatPhys:2 PRL:2 PRX:2,PRB:4 SciPostPhys:2
+凝聚态与材料,cond-mat.mtrl-sci,NatCommun:2 SciAdv:2 PRL:2,PRMaterials:4 PRB:2
+量子信息与基础,quant-ph,PRL:6 PRXQuantum:6 PRX:4 Science:2 NatPhys:2,PRA:10 PRR:6 NJP:4
+原子光学与应用,physics.atom-ph,PRL:4 Science:2,PRA:6
+原子光学与应用,physics.optics,NatPhys:2 PRL:4 SciAdv:2,PRA:4 PRApplied:2 NJP:2
+原子光学与应用,physics.app-ph,NatCommun:2 SciAdv:2,PRApplied:4
+原子光学与应用,physics.acc-ph,PRL:2,PRAB:2
+统计与流体,cond-mat.stat-mech,PRL:6 PRX:2,PRE:6 PRR:2
+统计与流体,cond-mat.soft,PRL:2 NatCommun:2,PRE:4
+统计与流体,physics.flu-dyn,PRL:4,PRFluids:4
+统计与流体,physics.plasm-ph,PRL:2,PRE:2
+统计与流体,nlin.AO,PRL:2,PRE:2
