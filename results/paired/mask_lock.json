@@ -1,0 +1,8 @@
+{
+  "data/paired/identity_check.csv": "894b3ae99e7e81bbcd0bfac42028ccae21cc74e2ce447847c858cd04c35906eb",
+  "docs/paired-masking.zh.md": "2758a2823112f7f414f8c5f3a1c5eea9cf5a370677b5ceb2a71d21cd883da818",
+  "paired/masking.py": "b37b9152e79b85470bb0f25c1beee786d80e2670c82736ef74c21280f65d37f1",
+  "results/paired/codex/lock.json": "cd1dad18bdc6c685e8a1d828262a4f8d0fbfc1c3c12cde90b2aad187f708811d",
+  "results/paired/mask_predictions.csv": "75e6b87253a88618d2cc8feebeaab2e0ccde8a615623feab30b9b11e669101d3",
+  "results/paired/repeat/lock.json": "44f1cc3c3ccff3894b6c30f8e29803c2cc21503d8a3414ddcbdf8c66953fdda4"
+}

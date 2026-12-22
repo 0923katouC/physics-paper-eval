@@ -1,0 +1,7 @@
+{
+  "docs/paired-transfer.zh.md": "1f79d874a8a5b7c5a7e2848ab10000be84b0ad0989e49dc8c86a7e98a536d5e1",
+  "paired/transfer.py": "30fb1f20b8039f4da161397abf7c003231caae0e5e1d156ed37d21a732eddf06",
+  "results/paired/codex/lock.json": "cd1dad18bdc6c685e8a1d828262a4f8d0fbfc1c3c12cde90b2aad187f708811d",
+  "results/paired/repeat/lock.json": "44f1cc3c3ccff3894b6c30f8e29803c2cc21503d8a3414ddcbdf8c66953fdda4",
+  "results/paired/transfer_predictions.csv": "eb540038b7467984f6ffffdba0f86c16f12382fa5a196eb4947589f6d4aea0b0"
+}
