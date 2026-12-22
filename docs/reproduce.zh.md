@@ -44,6 +44,7 @@ python -m scripts.reread "$work" --summary
 python -m scripts.matched_stats
 python -m scripts.validation_stats
 python -m scripts.tables
+python -m scripts.usage_stats
 python -m scripts.atlas
 python -m scripts.figures
 python -m scripts.calculator
@@ -146,7 +147,23 @@ python -m scripts.validate verify
 
 工作表只在本地临时目录保存，先评正文再揭晓身份。首轮导入用 `scripts.ratings`，复评用 `scripts.reread`。`scripts.lock` 的 `split` 阶段只开放训练标签和待测分类，`predict` 写入预测与封存文件。后两轮分别由 `scripts.match` 与 `scripts.validate` 提供 `read`、`rate`、`queries`、`predict`、`verify` 和 `reveal`。先让外部保管者见证散列或发布预测提交，再运行 `reveal`。发表结果揭晓后不得回写初评，也不能用真实期刊给缺项补分。
 
-## 6　离线计算器和中文报告
+## 6　后续用途的追加核查
+
+只复算[引用用途结果](usage.zh.md)需执行 `python -m scripts.usage_stats`，它会先核对配对表和标注表的散列，再合并早期论文评分。重做标识符搜索还需前三轮首版 PDF 的提取文本，以及用于比对作者姓氏与名首字母的元数据快照。以下命令在已有全文的临时副本内执行。
+
+```sh
+python -m scripts.usage_pairs "$work"
+cmp "$repo/data/usage_pairs.csv" data/usage_pairs.csv
+python -m scripts.usage_context "$work" 1 6 11 68 --room 270 --hits 6
+python -m scripts.usage_grade "$work"
+python -m scripts.usage_stats
+```
+
+[原配对清单](../data/usage_pairs.csv)中的 earlier 与 later 为前后两篇的 arXiv 编号。days 是首次提交日间隔，ref_page 指后文首次出现明确标识符的物理页。primary 等于 1 时用于每篇前文一条的主比较。author_match 的 possible 表示有姓名近似匹配，incomplete 表示存在不完整作者项且没有发现匹配，none 表示未检出。公开表不收录作者名单或原文句子。
+
+`scripts.usage_context` 只辅助寻找可能的上下文，编号范围、跨页、附录和同年多篇均需人工核对。`--query` 可按自定义正则补查。已公布的[逐对标注](../data/usage_labels.csv)包括分类、后文正文页码和一句理由。标注页与参考文献页可不同。若在其他样本复用，工作表按配对顺序以“序号 分类 页码 理由”填写，严禁依据未找到的引用给前文判零分。
+
+## 7　离线计算器和中文报告
 
 图表由 Matplotlib 导出为 PDF 与 SVG。中文报告使用 FontTools 筛选可嵌入的中文字形，以 Playwright 在离线 Chromium 中打印。重建报告时应选有子集嵌入许可、覆盖简体中文的字体。默认尝试 macOS 的华文黑体，也可用 `REPORT_FONT_400` 和 `REPORT_FONT_600` 指定相应的 TrueType 字体文件。若已有本机 Chromium，可设置 `CHROME` 为它的可执行文件。
 

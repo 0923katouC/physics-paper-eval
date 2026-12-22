@@ -2,7 +2,7 @@
 
 **首版内容分可以帮助判断期刊定位。要判断一项研究究竟改变了什么，还要逐条核对物理命题和后续证据。** 本项目提供中文评阅提示词、离线计算器、三轮遮蔽测试的数据与复算代码。
 
-[**下载完整提示词 v2.1**](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/prompts/physics-paper-eval-v2.1.txt) · [**九页测试报告**](docs/report.zh.pdf) · [**下载离线计算器**](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/calculator.html) · [**1,289 篇逐篇记录**](results/all_papers.csv)
+[**版本下载**](https://github.com/0923katouC/physics-paper-eval/releases) · [**完整提示词 v2.1**](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/prompts/physics-paper-eval-v2.1.txt) · [**十页测试报告**](docs/report.zh.pdf) · [**下载离线计算器**](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/calculator.html) · [**1,289 篇逐篇记录**](results/all_papers.csv)
 
 ## 先按任务选择材料
 
@@ -32,6 +32,12 @@ v2.1 沿用[封存的学术评分规则](prompts/physics-review.zh.md)，增加�
 **同一层的刊名往往要靠研究问题区分。** 2026 年限定 JHEP 和 JCAP，分数模型判对 18/41，结合主题并校准后判对 30/41。限定 PRL 与 PRD，校准后判对 30/42，比只按分数少一篇。这些都是四刊概率进一步限定到两刊的结果。
 
 [首轮详细结果与置信区间](docs/results.zh.md) · [后两轮的主题与校准检验](docs/forecast.zh.md) · [物理命题追踪](docs/evidence.zh.md) · [五组历史检验](docs/outcomes.zh.md)
+
+## 评分能否预测成果的用途
+
+在三轮样本中，另按明确的 arXiv 编号或 DOI 找到 158 对相隔至少 90 天的论文。每篇前文预选一条引用后，有 22 篇实际使用、7 篇直接检验、60 篇只作背景。**前文用途分区分前两类和背景的 AUC 为 0.572（95% 区间 0.450–0.692）**，区间包含随机排序的 0.5。这个结果不足以支持把高分当成今后会被采用的保证。
+
+[追加检验方案](docs/usage-protocol.zh.md) · [分析与物理实例](docs/usage.zh.md) · [158 对引用及正文页码](results/usage.csv)
 
 ## 评价的物理依据
 
@@ -69,7 +75,7 @@ python -m scripts.validate verify
 
 [34 刊目录](data/journals.tsv)涵盖 APS 系列、JHEP、JCAP、天文主流刊及跨学科刊。[NASA ADS 目录](https://adsabs.harvard.edu/abs_doc/journals1.html)用于[核对期刊代码](data/ads_directory.csv)，ApJ 和 ApJL 共用代码。文章来自 [Cornell arXiv 第 317 版快照](https://www.kaggle.com/datasets/Cornell-University/arxiv/versions/317)及对应首版 PDF。逐篇以 [Crossref 登记](https://www.crossref.org/documentation/retrieve-metadata/rest-api/)和出版方资料核对发表载体，未逐篇调用 ADS API。
 
-本项目估计的是已发表样本中的去向，未收集投稿与拒稿记录，不能解释为录用率。物理价值以可定位的知识增量、适用范围和后续独立证据为依据。目前只有命题案例与传播指标，尚无经过验证的物理价值真值标签。
+本项目估计的是已发表样本中的去向，未收集投稿与拒稿记录，不能解释为录用率。物理价值以可定位的知识增量、适用范围和后续独立证据为依据。目前有命题案例、后文用途核查与传播指标，尚无经过验证的物理价值真值标签。
 
 仓库原创代码、提示词、文档及自制结果按 [MIT](LICENSE) 开放。arXiv 快照元数据采用 CC0。第三方论文、期刊资料及字体保留各自许可。仓库不分发论文全文。
 

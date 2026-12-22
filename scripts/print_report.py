@@ -216,6 +216,23 @@ def more():
         <h2>使用边界</h2>
         <p>三轮合计 1,289 篇，1,284 篇有初评分。首轮开放组保留了 3 篇会议文章。未对全部论文复现推导、独立查新或追踪全部后续文献。三轮都是同一名 AI 的回顾性遮蔽测试，首版也可能已过审。引用排序只能描述传播。不能据此给真实物理价值、正确性或投稿录用率标出准确概率。</p>
         <p class="accent"><a href="https://github.com/0923katouC/physics-paper-eval/blob/main/docs/reproduce.zh.md">复算说明</a>　　<a href="https://github.com/0923katouC/physics-paper-eval/blob/main/docs/evidence.zh.md">物理证据与文献</a>　　<a href="https://github.com/0923katouC/physics-paper-eval/blob/main/prompts/predict.zh.md">期刊预测提示词</a></p>"""))
+    usage=[r for r in rows(RESULTS/"usage_metrics.csv") if r["sample"]=="primary"]
+    names={"V":"成果用途 V","q":"初评分 q","I3":"知识增量 I3","AB":"期刊组别 A 或 B"}
+    pages.append(page(10,"追加检验 · 后续证据","后来如何使用这项研究",
+        "对 89 篇有明确后续引用的论文，首版用途分尚不能可靠区分实际使用或直接检验与一般背景。用期刊组别区分同样困难。",
+        """<h2>从一条引用回到物理问题</h2>
+        <p>三轮期刊检验完成后，另行确定引用检验规则。在两篇首版至少相隔 90 天的有分期刊文章中，按 DOI 或 arXiv 编号匹配到 158 对。隐藏前文分数，阅读后文的正文和附录，记录用途及证据页码。</p>
+        <p>每篇前文在判读前按散列顺序选一篇后文，避免高频论文反复计入。89 对中，22 对实际采用前文的数据、方法或结果，7 对直接比较结论，60 对只作背景。直接比较也包括发现不一致的情况。</p>
+        <h2>前文评分能否分辨引用用途</h2>
+        <p>从实际采用或直接比较组与背景组各抽一篇，前者分数较高的比例记作 AUC，平分计半。0.5 对应随机排序。</p>"""+
+        table(["前文指标","前文数","实际采用或比较","AUC","95% 区间"],
+              [(names[r["predictor"]],r["n"],r["used"],f'{float(r["auc"]):.3f}',
+                f'{float(r["lo"]):.3f}–{float(r["hi"]):.3f}') for r in usage])+
+        """<p>若只把实际采用计为阳性，用途分的 AUC 为 0.527。若把同篇前文所有能找到的引用合并，至少被采用或直接比较一次的有 37 篇，对应 AUC 为 0.591。两者的区间都包含 0.5。</p>
+        <h2>同一项成果可以起不同作用</h2>
+        <p><a href="https://arxiv.org/abs/2111.03606">第三版引力波瞬变目录</a>在样本内有 26 条明确引用。15 条只介绍背景，9 条实际采用，2 条直接比较。例如，一篇<a href="https://arxiv.org/pdf/2207.10870v1#page=1">振铃论文</a>用事件增加引出问题，另一篇<a href="https://arxiv.org/pdf/2408.16828v1#page=21">选择函数论文</a>直接调用目录中的后验样本。</p>
+        <p>89 篇前文中，天文、高能和引力占 82 篇。后文可能共享数据与作者。没有找到明确标识符的论文不进入分母。这个检验不能给出一篇新论文将被使用的概率。</p>
+        <p class="accent">评阅时写明哪项结果能用于哪一步计算或观测，复评时再核实用途是否实现。<a href="https://github.com/0923katouC/physics-paper-eval/blob/main/docs/usage.zh.md">查看分析</a>　<a href="https://github.com/0923katouC/physics-paper-eval/blob/main/results/usage.csv">逐条检查依据</a></p>"""))
     return pages
 
 
