@@ -5,7 +5,7 @@ from pathlib import Path
 from shutil import copyfile
 
 from paired.draw import TABLE, BATCHES, HERE, key, save
-from paired.prompt import inputs
+from paired.prompt import inputs, ORIGINAL, PUBLISHED, ANCHOR
 from paper_eval.catalog import rows, file_hash, write
 from paper_eval.score import LEAVES
 
@@ -27,8 +27,15 @@ def sequence(order, codes):
     return sorted(codes, key=lambda c:(int(c.endswith("-long")),key(order+"-order",c)))
 
 
-def prepare(root,pack,old,engine=ENGINE):
-    files=inputs(old)
+def prepare(root,pack,old,engine=ENGINE,public_copy=False):
+    if public_copy:
+        if old is not None:
+            raise ValueError("Choose either the original prompt or the public copy")
+        files={"old":ORIGINAL,"new":PUBLISHED,"anchor":ANCHOR}
+    else:
+        if old is None:
+            raise ValueError("Pass --old for the original experiment or --public-copy for a new assessment")
+        files=inputs(old)
     manifest=json.loads((pack/"index.json").read_text())
     assert len(manifest)==960
     bycode={r["code"]:r["sha256_packet"] for r in rows(TABLE/"packets.csv")}
@@ -95,7 +102,8 @@ if __name__=="__main__":
     p.add_argument("root",type=Path)
     p.add_argument("--pack",type=Path)
     p.add_argument("--old",type=Path)
-    p.add_argument("--engine",default=ENGINE)
+    p.add_argument("--engine",default=ENGINE,choices=["codex","repeat","mlx"])
+    p.add_argument("--public-copy",action="store_true",help="New review without the personal background paragraph")
     a=p.parse_args()
-    if a.stage=="prepare":prepare(a.root,a.pack,a.old,a.engine)
+    if a.stage=="prepare":prepare(a.root,a.pack,a.old,a.engine,a.public_copy)
     else:record(a.root,a.engine)
