@@ -10,7 +10,7 @@ def build(out):
     model=json.loads((RESULTS/"fit.json").read_text())
     scores={r["blind"]:r for r in rows(DATA/"ratings.csv")}
     records=[]
-    for r in rows(RESULTS/"cases.csv"):
+    for r in rows(RESULTS/"cases_verified.csv"):
         r["values"]=[scores[r["blind"]][k] for k in LEAVES]
         records.append(r)
     fields={c:field(c) for c in sorted(set(model["population"]["by_category"]) |

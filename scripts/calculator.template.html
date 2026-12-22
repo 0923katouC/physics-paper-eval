@@ -39,7 +39,7 @@ td small{display:block;font-size:13px}th:nth-last-child(1){min-width:52px}.code{
 <div class="layout">
 <div class="pane">
 <h2>首版正文节选</h2>
-<p class="mini">先按盲评提示词逐项评价，再选主分类。初始值为七项 80 分的算例，不能作为默认起评分。</p>
+<p class="mini">先按盲评提示词逐项评价，再选主分类。七项 80 分仅为算例，实际评阅请先清空。</p>
 <div class="toolbar"><label>主分类<select id="cat"></select></label><label>发表样本<select id="sample"><option value="population">历史频率</option><option value="panel">分层实验</option></select></label></div>
 <table><thead><tr><th>七个分项</th><th>原权重</th><th>分数</th></tr></thead><tbody id="panelInputs"></tbody></table>
 <div class="controls"><button id="clearPanel">清空分数</button><button id="example">填入 80 分算例</button></div>
@@ -80,7 +80,7 @@ td small{display:block;font-size:13px}th:nth-last-child(1){min-width:52px}.code{
 <p class="mini">代数界限把未评分项分别置于 0 和 100。结论是否成立由证据决定。数值等级以未舍入值判定。</p>
 </section>
 <section id="cases" hidden>
-<p class="info">这里只列封存后揭晓的留出组和开放组。选择论文可核对分项及首版证据。论文链接会打开外部网站。</p>
+<p class="info">这里只列封存后揭晓的留出组和开放组。实际去向按出版登记核对，名单外项显示原刊名或会议。分项依次为 S、I2、I3、I4、V、D、P。论文链接会打开外部网站。</p>
 <div class="toolbar"><label>检验组<select id="subset"><option value="all">全部</option><option value="test">分层留出</option><option value="open">开放</option></select></label>
 <label>实际期刊<select id="journal"><option value="all">全部</option></select></label>
 <label>刊名首选<select id="hit"><option value="all">全部</option><option value="0">未命中</option><option value="1">命中</option></select></label>
@@ -96,7 +96,7 @@ td small{display:block;font-size:13px}th:nth-last-child(1){min-width:52px}.code{
 const $=id=>document.getElementById(id), db=JSON.parse($("dataset").textContent);
 const {model,classes,fields,rules,leaves,records}=db;
 const names={S:"问题重要性",I1:"前序差异",I2:"跨过的障碍",I3:"知识或能力增量",I4:"成立范围",V:"实际用途",D:"研究设计",H:"同期需求",P:"清晰度"};
-const percent=p=>(100*p).toFixed(1)+"%", fixed=x=>x.toFixed(1);
+const percent=p=>p>0&&p<0.0005?"<0.1%":p<1&&p>0.9995?">99.9%":(100*p).toFixed(1)+"%", fixed=x=>x.toFixed(1);
 const options=(el,arr)=>arr.forEach(x=>el.add(new Option(x,x)));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function tab(name){
@@ -146,6 +146,8 @@ function estimate(){
  $("paired").textContent=a+" "+percent(pa)+"　·　"+b+" "+percent(1-pa);
  $("pairdata").textContent="训练篇数分别为 "+m.n[a]+"、"+m.n[b]+"。"+(Math.max(pa,1-pa)<.8?"未达到 80% 倾向阈值。":"达到 80% 倾向阈值。");
  if(x<m.span[0]||x>m.span[1])notes.push("两刊比较超出标定范围。");
+ if(q>=78&&q<82)notes.push("2024 分层组 78 至不足 82 分共 93 篇，A 或 B 组实际占 14.0%，模型均值为 27.0%。该分段模型高估了比例。");
+ if(["JHEP/JCAP","PRD/JHEP","PRD/JCAP","PRX/PRL"].includes($("pair").value))notes.push("留出组中，这两刊的分数区分度接近随机。");
  $("warn").textContent=notes.join(" ");
 }
 function setPanel(values){leaves.forEach((k,i)=>$("x"+k).value=values[i]??"");estimate()}
@@ -182,7 +184,7 @@ function search(){
  $("prev").disabled=page===0;$("next").disabled=start+10>=f.length;
  $("list").innerHTML=f.slice(start,start+10).map(r=>{
   const path="https://arxiv.org/pdf/"+encodeURIComponent(r.id)+"v1#page="+(r.pages.split(",")[0]||1);
-  return '<article class="entry"><div><p>'+esc(r.category)+' · '+esc(r.task)+'</p><a href="'+path+'" rel="noopener" target="_blank">'+esc(r.id)+'v1</a><small>页 '+esc(r.pages||"—")+'</small></div><div><p>'+esc(r.evidence)+'</p><small>'+esc(r.values.join(" · "))+'</small></div><div><p>首选 '+esc(r.first)+' → <a rel="noopener" target="_blank" href="https://doi.org/'+esc(r.doi)+'">'+esc(r.journal)+'</a></p><p class="prob">'+(r.q?"初评分 "+fixed(+r.q)+"　":"弃评，沿用先验　")+percent(+r.first_prob)+'</p>'+(r.q?'<button data-load="'+r.blind+'">代入分项</button>':"")+'</div></article>';
+  return '<article class="entry"><div><p>'+esc(r.category)+' · '+esc(r.task)+'</p><a href="'+path+'" rel="noopener" target="_blank">'+esc(r.id)+'v1</a><small>页 '+esc(r.pages||"—")+'</small></div><div><p>'+esc(r.evidence)+'</p><small>'+esc(r.values.join(" · "))+'</small></div><div><p>首选 '+esc(r.first)+' → <a rel="noopener" target="_blank" href="https://doi.org/'+esc(r.doi)+'">'+esc(r.journal==="OTHER"?(r.registered_container||"名单外"):r.journal)+'</a></p><p class="prob">'+(r.q?"初评分 "+fixed(+r.q)+"　":"弃评，沿用先验　")+"首选概率 "+percent(+r.first_prob)+'</p>'+(r.q?'<button data-load="'+r.blind+'">代入分项</button>':"")+'</div></article>';
  }).join("");
 }
 $("cases").addEventListener("input",()=>{page=0;search()});

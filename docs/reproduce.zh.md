@@ -16,6 +16,11 @@ python -m unittest discover -s tests -v
 python -m scripts.lock verify
 python -m scripts.lock replay "$work/replay"
 python -m scripts.evaluate
+python -m scripts.robustness
+python -m scripts.corrected
+python -m scripts.reread "$work" --summary
+python -m scripts.verify
+python -m scripts.atlas
 python -m scripts.figures
 python -m scripts.calculator
 ```
@@ -63,6 +68,9 @@ python -m scripts.cards private 1 --more
 
 ```sh
 python -m scripts.ratings private private/worksheet.txt --publish
+python -m scripts.reread private 1 2 3
+# 完成独立编号的复评工作表后，再导入全部 60 行
+python -m scripts.reread private --sheet private/repeat.txt
 python -m scripts.lock split private
 python -m scripts.lock predict
 python -m scripts.lock verify
@@ -74,6 +82,11 @@ python -m scripts.lock verify
 python -m scripts.lock reveal private
 python -m scripts.audit metadata.zip private
 python -m scripts.evaluate
+python -m scripts.robustness
+python -m scripts.corrected
+python -m scripts.reread "$work" --summary
+python -m scripts.verify
+python -m scripts.atlas
 python -m scripts.figures
 python -m scripts.calculator
 ```

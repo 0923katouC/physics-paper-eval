@@ -22,6 +22,8 @@ def save(fig,key):
     path.mkdir(exist_ok=True)
     for ext,meta in [("pdf",{"CreationDate":None,"ModDate":None}),("svg",{"Date":None})]:
         fig.savefig(path/f"{key}.{ext}",metadata=meta,bbox_inches="tight",pad_inches=.07)
+    svg=path/f"{key}.svg"
+    svg.write_text("\n".join(s.rstrip() for s in svg.read_text().splitlines())+"\n")
     plt.close(fig)
 
 
@@ -57,9 +59,9 @@ def discrimination():
     ax.set(xlabel=r"$q$",ylabel=r"$P(Q_{\mathrm{excerpt}}\leq q)$",ylim=(-.025,1.025))
     ax.legend(loc="upper left",edgecolor="#cecece",fancybox=False)
     ax=axs[1]
-    a=[r for r in rows(RESULTS/"calibration.csv") if r["axis"]=="p" and int(r["n"])>0]
+    a=[r for r in rows(RESULTS/"verified_bins.csv") if r["axis"]=="p" and int(r["n"])>0]
     ax.plot([0,1],[0,1],color="#919191",lw=1)
-    for g,label,color,marker in (("test","Stratified",COLORS["B"],"o"),("open_in","Open, in list",COLORS["A"],"s")):
+    for g,label,color,marker in (("test","Stratified",COLORS["B"],"o"),("inside","Open, in list",COLORS["A"],"s")):
         sub=[r for r in a if r["sample"]==g]
         if not sub:
             continue
