@@ -1,0 +1,16 @@
+{
+  "data/matched/outcomes.csv": "c06c1a81a78e80d926cca7b15dd2b2955312ead2d81a63aece94517a46ac904e",
+  "data/validation/aps_codes.csv": "cc4a2ac05bdb288d7163bd15c017576f4491558504beb633cd610cdad03aebb7",
+  "data/validation/blind_ids.csv": "3a5b091b6fd2e42b081504f6b57a18f772f846564a9c476b1cf8f511d44c55e9",
+  "data/validation/draw.json": "f030dc69d1c2827abdffc2d09d6db5fea3f67ef1cabe82e9da923b8cb8e0ea4e",
+  "data/validation/queries.json": "c6cdfa5ff96db1d7aacfbc5fb098d2c79adc954cc7aef69f4f4b0fe8b827ce6e",
+  "data/validation/ratings.csv": "226aa9983e3540a9f911b9239a95f1b36ad6c7a047dfc63ac6bbd87c0fd72ab5",
+  "docs/calibration-protocol.zh.md": "dc3d07038ab4b234defdf05add2fdab15ea0303296bafb6f4b6592a97b70ae0b",
+  "paper_eval/tempering.py": "5752eca17aec2f75b7d72cb3508f0a34458b5d7d16a7d3e03a7f7dc939b51d84",
+  "results/matched/lock.json": "b25d6f99169efe4c98dedff427e9846be5bec5d088474eb33f5f42ab8320b949",
+  "results/validation/predictions.json": "c1f87a8a806475c1a0e2c6f8054e170a5fa65a4545b2b9b760a147cedf116859",
+  "results/validation/strengths.json": "31011bb13258ba10663de41552502fd371ad51845913309db47a0745a6466d43",
+  "scripts/validate.py": "a19f22abcb0b0f6f5fa379d3a609fd29acd282730eb2305d58822491df19f6ba",
+  "scripts/validation_draw.py": "2486a1e8b28d5d56e2966770e999b9338a8adcea0c4aff52e375ebe8dae2d4cb",
+  "scripts/validation_stats.py": "e91f931f93cf4857b00ea4085291f7f7e071c79cbd4bae846783a62fa5df6b63"
+}
