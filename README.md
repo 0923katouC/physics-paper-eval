@@ -4,6 +4,23 @@
 
 [**下载最终版提示词**](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/prompts/physics-paper-eval-v2.2.txt) · [**两轮盲测与分领域表**](docs/paired-results.zh.md) · [分项权重](docs/weights.zh.md) · [版本下载](https://github.com/0923katouC/physics-paper-eval/releases)
 
+## 80 分能区分哪些期刊？
+
+在 2023 年首评中，原版给 PRL、PRD、JHEP 和 JCAP 的初评分中位数分别为 **84.2、80.5、80.7 和 81.2**。四刊的分数区间有重叠。同为 80 分的论文，仍要结合研究问题、证据和读者群判断去向。
+
+![八本物理与天文期刊的首评和独立重评分布，比较原版、v2.1 与证据分档版](docs/figures/paired-journals.svg)
+
+左图为首评，右图为独立重评。圆点表示中位数，横线表示第 25 至 75 百分位，括号内为论文篇数。每轮均取三版共同有分的 478 篇主组论文，图中选取其中八刊。**证据分档版是实验对照，v2.2 未单独盲测。**
+
+<details>
+<summary>展开全部 34 刊的分数分布</summary>
+
+![34 本期刊按原版首评中位数排列，两轮共用相同横轴](docs/figures/paired-all-journals.svg)
+
+按原版首评中位数排列，便于对照同一本刊在两轮中的位置。部分刊物只有两至四篇，样本中位数不能当作期刊排名。
+
+</details>
+
 ## 使用最终版
 
 单篇评价时，将[完整提示词](prompts/physics-paper-eval-v2.2.txt)与论文一起提交，写明受评版本和问题。严格盲评时仅提交[匿名初读规则](prompts/blind-v2.2.zh.md)和去标识的首版材料，先保存评分与依据，再讨论期刊。
@@ -16,7 +33,7 @@
 
 ## 两轮同篇盲测
 
-两轮各用三个独立的 Codex 上下文评阅同一批 936 篇文章。下表只比较原版与 v2.1 均可评分的 2023 年主组论文。每个主分类中，A 或 B 组与 C 组原定各占一半。两轮共享论文。
+两轮各用三个独立的 Codex 上下文评阅同一批 936 篇文章。下表只比较原版与 v2.1 均可评分的 2023 年主组论文。在每个主分类中，A 或 B 组与 C 组原定各占一半。A 组为 Nature 和 Science，B 组含 PRL、PRX 和 ApJL 等，C 组含 PRD、JHEP、JCAP 和 ApJ 等。[完整分组](data/journals.tsv)按编辑定位预设。两轮共享论文。
 
 | 轮次 | 原版命中 | v2.1 命中 | 原版对数损失 | v2.1 对数损失 |
 |---|---:|---:|---:|---:|
@@ -24,6 +41,21 @@
 | 独立重评 | 335/479 | 337/479 | 0.58571 | 0.58290 |
 
 两轮中完整版本的概率损失差方向相反，95% 区间均含零。单独换成 v2.1 权重，两轮损失均略增。v2.2 据此恢复原权重，本次合并后的提示词未单独重测。2022 年固定等级试验未完成，不计入结论。
+
+### 12 个方向的期刊定位命中率
+
+两轮中，原版在核物理方向分别判对 31/40 和 33/40，在宇宙学方向分别判对 22/39 和 21/39。下图比较三版都能评分的论文，每轮共 478 篇，括号为各方向的分母。上表只要求两版有分，重评因此多一篇。
+
+![十二个研究方向中三种提示词的两组期刊定位命中率，左为首评，右为独立重评](docs/figures/paired-field-hits.svg)
+
+<details>
+<summary>展开各方向的组间分差</summary>
+
+![各方向 A 或 B 组与 C 组初评分中位数之差](docs/figures/paired-field-gaps.svg)
+
+分差等于 A 或 B 组的中位数减去 C 组的中位数。分差变大时，仍需结合上图的命中率判断是否减少了误判。
+
+</details>
 
 [12 个方向对照](results/paired/fields.csv) · [首评逐篇表](results/paired/first-reading.csv) · [重评逐篇表](results/paired/second-reading.csv) · [预设方案](docs/paired-protocol.zh.md) · [统计与分解公式](docs/paired-principles.zh.md)
 
@@ -44,6 +76,10 @@
 | 2024 年，开放抽样 | 120 篇含 3 篇会议文章。117 篇期刊文章中 59 篇在名单内 | 具体刊名首选 **22/117（18.8%）**，前三 45/117。名单外均计为未命中 |
 | 2025 年，同一主分类四刊等额 | 只看分数 99/304 | 直接合并主题后首选 109/304，但概率损失变差。揭晓后用这批数据校准 |
 | 2026 年上半年，新的同方向四刊样本 | 204 篇中 1 篇弃评。只看分数 60/203（29.6%），直接合并 73/203（36.0%） | 校准后首选 **82/203（40.4%）**，平均对数损失从 1.4055 降至 1.2462 |
+
+![2024 年分层留出组的初评分累积分布与两组定位概率的校准情况](results/figures/diagnostics.svg)
+
+左图为各组初评分的累积分布。右图对照模型概率与实际比例，斜线表示两者相等，误差线为 95% Wilson 区间。开放组只画已确认在 34 刊内的 59 篇。[分箱数据](results/verified_bins.csv)
 
 期刊组别按本项目的编辑定位假设预设。A 组为 Nature、Science。B 组为 PRL、PRX、Nature Physics、Nature Astronomy、ApJL、PRX Quantum、Nature Communications、Science Advances。C 组为其余 24 刊，包括 PRD、JHEP、JCAP、ApJ、A&A 与 MNRAS。两组判别比较 A 或 B 和 C。A 组单独只判对 4/20。各组均有高价值论文，分组不代表官方分区。
 
