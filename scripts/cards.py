@@ -79,7 +79,15 @@ def sentences(raw):
             t = re.sub(r"^(?:Abstract|ABSTRACT|Aims|Results|Methods|Conclusions)[. :—–-]+", "", t)
             for s in re.split(r"(?<=[.?!])\s+(?=[A-Z(])",t):
                 s = redact(s)
+                if i == 1:
+                    s = re.sub(r"^(?:[A-Z][a-zA-Z-]+ ){1,4}(?:\[ref\] )?(?=We |A |In this |Here[, ])","",s)
                 if not 56 <= len(s) <= 560 or JOURNAL.search(s) or "@" in s:
+                    continue
+                if i==1 and (not re.search(r"\b(?:we|are|were|is|can|has|have|will|shows?|demonstrates?|presents?|describes?|observed|our|may|found|was|reveals?|provides?|report|derive|could)\b",s,re.I)
+                             or re.search(r"(?:\b[A-Z][a-z]+[1-9]?\s+[A-Z][a-z]+[1-9]?[, ]*$|\b[A-Z]\.$|[a-z]+[1-9],|\d{3}-\d{4})",s)):
+                    continue
+                if (re.search(r"†|‡|[a-z]{2,}\d+[, ]+\d|\b(?:CNRS|Université|Universidad|Departamento|Instituto|laboratory|CERN-TH|tel:|faculty|universität|institut|università|academy|collaboration authors)\b",s,re.I)
+                    or (i<3 and len(re.findall(r"\b[A-Z][a-z]{2,}",s))>=6 and not CUE.search(s))):
                     continue
                 if s.startswith("[") or len(re.findall(r"\b[a-z]{3,}\b",s)) < 7:
                     continue
