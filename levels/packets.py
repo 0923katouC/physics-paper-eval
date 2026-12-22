@@ -78,6 +78,24 @@ def alias(arm,b):
     return h("reader-"+arm,b)[:12]
 
 
+REDACTIONS={"1acb88e81564","3dc7a4c6ac13","a98de180a9a4","df0fe3b63045","dfbd2cc5c69f",
+            "f5005e24c976","8b09ea43cc2f","9820edc87444","04c8755a2dd3"}
+
+
+def reading_copy(b,card):
+    """Strip the residual address/name only from the pre-review presentation copy."""
+    if b not in REDACTIONS:return card
+    lines=card["items"][:]
+    if b=="04c8755a2dd3":
+        lines[9]=re.sub(r" \(program ID:[^)]*\)", "", lines[9])
+    elif b=="9820edc87444":
+        lines[0]=lines[0][lines[0].index("In this work,"):]
+    else:
+        lines[0]=lines[0].split("[ref] ",1)[1]
+    assert lines!=card["items"] and all(lines)
+    return dict(card,items=lines)
+
+
 def assign(root,pack,old):
     files=inputs(old)
     files["level"]=DRAFT
@@ -108,7 +126,7 @@ def assign(root,pack,old):
                 v=alias(a,b)
                 assert v not in seen
                 seen.add(v)
-                p=json.loads(t.read_text(encoding="utf8"))
+                p=reading_copy(b,json.loads(t.read_text(encoding="utf8")))
                 assert set(p)=={"year","items","eligible"}
                 f.write(json.dumps(dict(alias=v,**p),ensure_ascii=False,sort_keys=True)+"\n")
         records.append(dict(arm=a,n=len(manifest),prompt_sha256=file_hash(d/"rubric.txt"),
