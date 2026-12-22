@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 from html import unescape
 
-from paired.draw import TABLE
+from paired.draw import TABLE, engines
 from paired.freeze import verify
 from paper_eval.catalog import rows, write
 from paper_eval.registration import registered
@@ -12,7 +12,7 @@ from scripts.audit import crossref, day
 
 
 def run(work):
-    for actor in ("codex","mlx"):
+    for actor in engines():
         verify(actor)
     if not (TABLE/"outcomes.csv").exists(): raise ValueError("Reveal the time holdout first")
     selected=list(rows(TABLE/"training.csv"))+list(rows(TABLE/"outcomes.csv"))

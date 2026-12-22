@@ -1,0 +1,5 @@
+{
+  "formal": ["codex", "repeat"],
+  "pilot_only": ["mlx"],
+  "notes": "docs/paired-replication.zh.md"
+}

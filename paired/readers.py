@@ -13,6 +13,11 @@ GROUPS=("juniper","jasper","willow")
 ENGINE = "codex"
 
 
+def folders(engine):
+    if engine=="repeat": return ("citrus","cedar","indigo")
+    return GROUPS
+
+
 def anonymous(order, code):
     return key(f"{order}-anonymous",code)[:12]
 
@@ -28,7 +33,7 @@ def prepare(root,pack,old,engine=ENGINE):
     assert len(manifest)==960
     bycode={r["code"]:r["sha256_packet"] for r in rows(TABLE/"packets.csv")}
     assert manifest==bycode
-    for name,g in zip(BATCHES,GROUPS):
+    for name,g in zip(BATCHES,folders(engine)):
         target=root/g
         target.mkdir(parents=True,exist_ok=True)
         order=engine+"-"+name
@@ -50,7 +55,7 @@ def record(root,engine=ENGINE):
     book={r["code"]:r for r in rows(TABLE/"packets.csv")}
     data=[]
     info={}
-    for name,g in zip(BATCHES,GROUPS):
+    for name,g in zip(BATCHES,folders(engine)):
         order=engine+"-"+name
         d=root/g
         reviews=d/"reviews.jsonl"

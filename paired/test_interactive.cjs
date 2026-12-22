@@ -24,7 +24,7 @@ const out = process.argv[3];
   assert.equal(await page.locator('#scopeTable tr').count(),2);
   const answer=await page.evaluate(()=>{
     let checked=0,bad=[];
-    for (const model of ['codex','mlx']){
+    for (const model of ['codex','repeat'].filter(k=>k in db)){
       source=db[model];
       for(const r of source.records){
         for (const a of db.arms){
@@ -59,7 +59,7 @@ const out = process.argv[3];
   assert.equal(await page.inputValue('#cohort'),'main');
   await page.locator('button[data-open="old"]').first().click();
   assert.ok((await page.textContent('#loaded')).length>3);
-  await page.selectOption('#reader','mlx');
+  if(await page.locator('#reader option').count()>1) await page.selectOption('#reader','repeat');
   await select('byfield');
   await page.selectOption('#fieldMetric','gap');
   await page.locator('button[data-field]').first().click();

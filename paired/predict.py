@@ -4,13 +4,13 @@ from bisect import bisect_left, bisect_right
 import json
 from statistics import median
 
-from paired.draw import OUT,BATCHES,SAME
+from paired.draw import OUT,BATCHES,SAME,engines
 from paired.model import VARIANTS,chance,scope_probs
 from paper_eval.score import LEAVES,panel
 
 
 def estimate(scores,reader,arm,category=None):
-    if arm not in BATCHES or reader not in ("codex","mlx"):
+    if arm not in BATCHES or reader not in engines():
         raise ValueError("Unknown reader or rubric")
     if len(scores)!=7 or any(type(k)!=int or not 0<=k<=100 for k in scores):
         raise ValueError("All seven excerpt scores must be integers between 0 and 100")
@@ -37,7 +37,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("arm",choices=BATCHES)
     p.add_argument("values",nargs=7,type=int,help="S I2 I3 I4 V D P")
-    p.add_argument("--reader",default="codex",choices=["codex","mlx"])
+    p.add_argument("--reader",default="codex",choices=engines())
     p.add_argument("--scope",choices=tuple(SAME))
     a=p.parse_args()
     print(json.dumps(estimate(a.values,a.reader,a.arm,a.scope),ensure_ascii=False,indent=2,allow_nan=False))

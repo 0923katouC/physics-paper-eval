@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MultipleLocator
 from scripts.figures import FONT
-from paired.draw import OUT, BATCHES, HERE
+from paired.draw import OUT, BATCHES, HERE, engines
 from paper_eval.catalog import rows, CLASS
 
 plt.rcParams.update(FONT)
@@ -127,4 +127,4 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,default=OUT)
     a=p.parse_args()
-    for reader in ("codex","mlx"):main(reader,a.root)
+    for reader in engines():main(reader,a.root)

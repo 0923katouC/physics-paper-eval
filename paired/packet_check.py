@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 from statistics import median
 from paired.draw import BATCHES,TABLE
-from paired.readers import GROUPS,anonymous,sequence
+from paired.readers import folders,anonymous,sequence
 from paired.prompt import OLD,NEW,ANCHOR
 from paired.evidence import BLOCK,JOURNAL
 from paper_eval.catalog import rows,file_hash
@@ -48,7 +48,7 @@ def check(pack,work=None):
 def same(pack,readers,engine):
     packets=json.loads((pack/"index.json").read_text())
     aliases=set()
-    for side,group,stamp in zip(BATCHES,GROUPS,[OLD,NEW,file_hash(ANCHOR)],strict=True):
+    for side,group,stamp in zip(BATCHES,folders(engine),[OLD,NEW,file_hash(ANCHOR)],strict=True):
         d=readers/group
         assert file_hash(d/"rubric.txt")==stamp
         order=engine+"-"+side

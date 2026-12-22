@@ -18,6 +18,13 @@ SAME = {
 }
 
 
+def engines():
+    config=json.loads((TABLE/"readers.json").read_text(encoding="utf8"))
+    if config["formal"] not in (["codex"],["codex","repeat"]):
+        raise ValueError("Unexpected group of raters")
+    return tuple(config["formal"])
+
+
 def key(tag, value):
     return hashlib.sha256(f"{SEED}|{tag}|{value}".encode()).hexdigest()
 

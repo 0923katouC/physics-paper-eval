@@ -58,7 +58,10 @@ class PairedDesign(unittest.TestCase):
         self.assertEqual(r["refs"],[2,3])
         for s in ["1 T 65,67 2 - 个数不足不能采用此行", "1 M 66,67,72,78,81,84,91 5 - 索引无效不能采用此行"]:
             self.assertRaises(ValueError,decode,s,a,1)
-        self.assertEqual(local_decode("没有充分的正文证据，不能判断。\nX|-|-|-",a[0])["task"],"X")
+        self.assertEqual(local_decode('{"证据":"没有充分的正文证据，不能判断。","任务":"弃评","风险":"无"}',a[0])["task"],"X")
+        complete='{"证据":"该条仅验证界面和程序格式。","任务":"理论","片段":[3],"S":65,"I2":75,"I3":72,"I4":73,"V":67,"D":69,"P":84,"风险":"无"}'
+        self.assertEqual(local_decode(complete,a[0])["values"],[65,75,72,73,67,69,84])
+        self.assertRaises(ValueError,local_decode,complete.replace('"I3":72,',''),a[0])
 
 
 class PairStats(unittest.TestCase):

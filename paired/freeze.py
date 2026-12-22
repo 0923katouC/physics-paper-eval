@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from paired.draw import SEED, TABLE, OUT, ROOT, HERE, checked, save
+from paired.draw import SEED, TABLE, OUT, ROOT, HERE, checked, save, engines
 from paired.model import softmax, train_predict
 from paper_eval.catalog import DATA, RESULTS, file_hash, rows, write
 from paper_eval.matched import tokens, logits
@@ -24,11 +24,11 @@ def safe_csv(path,data):
 
 
 def signature(engine):
-    files=([TABLE/n for n in ["masked.csv","packets.csv","draw.json","training.csv","queries.csv","topic_counts.json",
+    files=([TABLE/n for n in ["readers.json","masked.csv","packets.csv","draw.json","training.csv","queries.csv","topic_counts.json",
                                engine+"_ratings.csv",engine+"_review.json"]]+
            [HERE/n for n in ["draw.py","design.csv","reading-instructions.zh.md","evidence.py","readers.py","worksheet.py","model.py",
                               "freeze.py","review_audit.py","prompt.py"]]+
-           [ROOT/p for p in ["docs/paired-protocol.zh.md","docs/paired-readers.zh.md","data/journals.tsv",
+           [ROOT/p for p in ["docs/paired-protocol.zh.md","docs/paired-readers.zh.md","docs/paired-replication.zh.md","data/journals.tsv",
                              "paper_eval/score.py","paper_eval/rubric.json","paper_eval/catalog.py",
                              "paper_eval/matched.py","results/matched/topics.json","scripts/cards.py"]]+
            [ORIGINAL,ANCHOR,PUBLISHED]+
@@ -120,7 +120,7 @@ def replay(engine):
 
 
 def reveal(work):
-    for e in ("codex","mlx"):
+    for e in engines():
         verify(e)
     key=checked(work)
     safe_csv(TABLE/"outcomes.csv",(r for r in key if r["split"]=="holdout"))
@@ -132,7 +132,7 @@ def reveal(work):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage",choices=["split","predict","verify","replay","reveal"])
-    p.add_argument("--engine",choices=["codex","mlx"],default="codex")
+    p.add_argument("--engine",choices=["codex","repeat","mlx"],default="codex")
     p.add_argument("--work",type=Path)
     p.add_argument("--pack",type=Path)
     a=p.parse_args()

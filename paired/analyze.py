@@ -6,7 +6,7 @@ import json
 import math
 import numpy as np
 
-from paired.draw import TABLE,OUT,BATCHES,SAME,quota
+from paired.draw import TABLE,OUT,BATCHES,SAME,quota,engines
 from paired.model import VARIANTS,inputs
 from paired.statistics import (auc,bootstrap,comparisons,interval,spread,within_effects,
                                row_with_intervals, wilson)
@@ -15,7 +15,7 @@ from paper_eval.catalog import rows,write
 from paper_eval.score import LEAVES
 from paper_eval.model import rank
 
-READERS=("codex","mlx")
+READERS=engines()
 STUDY=(*VARIANTS,*(k+"_learned" for k in BATCHES))
 TARGETS=Counter()
 for panel,field,c,j,n in quota("2023"):
