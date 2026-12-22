@@ -33,11 +33,13 @@ def split(work):
 
 def frozen_files():
     return [DATA/s for s in ("draw_hashes.json","ratings.csv","train.csv","queries.csv","prior.csv",
-                              "blind_ids.csv","journals.tsv","frame.json")] + [
+                              "blind_ids.csv","journals.tsv","frame.json","repeat.csv","frame_counts.csv")] + [
         ROOT/s for s in ("paper_eval/score.py","paper_eval/catalog.py","paper_eval/model.py",
                          "paper_eval/rubric.json","scripts/lock.py","scripts/build_frame.py",
                          "scripts/cards.py","scripts/ratings.py","prompts/blind.zh.md",
-                         "prompts/physics-review.zh.md","docs/protocol.zh.md")] + [
+                         "prompts/physics-review.zh.md","docs/protocol.zh.md","docs/addendum.zh.md",
+                         "scripts/evaluate.py","scripts/robustness.py","scripts/audit.py",
+                         "scripts/reread.py","scripts/fetch.py")] + [
         RESULTS/s for s in ("fit.json","predictions.jsonl","predictions.csv")]
 
 
