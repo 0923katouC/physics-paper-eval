@@ -12,7 +12,7 @@
 main{max-width:1140px;margin:0 auto;padding:32px 36px 50px}header{display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--navy);padding:17px 0 20px;gap:10px;flex-wrap:wrap}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.4;font-weight:600}h2{font-weight:600;font-size:19px;margin-bottom:12px}h3{font-size:16px;font-weight:600;margin:16px 0 6px}
 .mini,small{color:var(--sub);font-size:14px}.brand{font-size:12px;letter-spacing:.17em;color:var(--navy);margin:1px 0 4px}nav{display:flex;gap:22px;align-items:center;border-bottom:1px solid var(--line);flex-wrap:wrap}
-button,input,select{font:inherit;color:inherit;background:white;border-radius:5px;border:1px solid #97a9bc;padding:6px 10px;max-width:100%;min-height:40px}
+button,input,select,textarea{font:inherit;color:inherit;background:white;border-radius:5px;border:1px solid #97a9bc;padding:6px 10px;max-width:100%;min-height:40px}
 button{cursor:pointer}button:hover{background:var(--faint)}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:6px 1px 10px}
 nav button[aria-pressed=true]{color:var(--navy);border-bottom-color:var(--navy);font-weight:600}
 a{color:var(--navy)}input[type=number]{width:82px;text-align:right;padding:4px 5px}input:invalid{border-color:#a72d21;background:#fff8f4}
@@ -27,14 +27,18 @@ td small{display:block;font-size:13px}th:nth-last-child(1){min-width:52px}.code{
 #cases .entry{display:grid;grid-template-columns:1.25fr 2fr 1.3fr;gap:14px;border-top:1px solid var(--line);padding:16px 0;font-size:15px}
 .entry p{overflow-wrap:anywhere}.entry .prob{font-size:14px}.entry a{display:inline-block;margin-right:10px}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
 [hidden]{display:none!important}
-@media(max-width:760px){main{padding:18px 16px 32px}.layout{grid-template-columns:1fr;gap:24px}nav{gap:16px}nav button{font-size:15px}#cases .entry{grid-template-columns:1fr;gap:5px}table{font-size:14px}.toolbar label{flex-basis:42%}.brand{font-size:11px}input,select,button{min-height:44px}.code{width:28px}}
+@media(max-width:760px){main{padding:18px 16px 32px}.layout{grid-template-columns:1fr;gap:24px}nav{gap:11px}nav button{font-size:14px}#cases .entry{grid-template-columns:1fr;gap:5px}table{font-size:14px}.toolbar label{flex-basis:42%}.brand{font-size:11px}input,select,button{min-height:44px}.code{width:28px}}
 @media print{.controls,button{display:none}main{padding:4px}.layout{gap:16px}.entry{break-inside:avoid}}
+textarea{width:100%;resize:vertical;line-height:1.45}
+#scopeNote{margin-top:14px}#scopeStat:empty{display:none}
+#focusResult th:last-child,#focusResult td:last-child{background:#e6eef6}
+@media(max-width:390px){#scope table{font-size:13px}#scope th,#scope td{padding:7px 2px}}
 </style>
 </head>
 <body>
 <main>
-<header><div><p class="brand">PHYSICS PAPER EVAL　/　02</p><h1>物理与天文论文评价</h1></div><span class="mini">离线计算 · 数据保留在当前页面</span></header>
-<nav aria-label="功能"><button data-tab="predict" aria-pressed="true">期刊参照</button><button data-tab="review" aria-pressed="false">深评验算</button><button data-tab="cases" aria-pressed="false">逐篇核对</button></nav>
+<header><div><p class="brand">PHYSICS PAPER EVAL　/　2.1</p><h1>物理与天文论文评价</h1></div><span class="mini">离线计算 · 数据保留在当前页面</span></header>
+<nav aria-label="功能"><button data-tab="predict" aria-pressed="true">期刊参照</button><button data-tab="scope" aria-pressed="false">四刊比较</button><button data-tab="review" aria-pressed="false">深评验算</button><button data-tab="cases" aria-pressed="false">逐篇核对</button></nav>
 <section id="predict">
 <div class="layout">
 <div class="pane">
@@ -54,12 +58,37 @@ td small{display:block;font-size:13px}th:nth-last-child(1){min-width:52px}.code{
 <p class="mini" id="outside"></p>
 <h3>在 34 刊内的定位</h3>
 <table><thead><tr><th>定位组</th><th>只看方向</th><th>加入比较分</th></tr></thead><tbody id="tier"></tbody></table>
+<p id="binary" class="mini"></p>
+<details><summary>只看原分的分层实验参照</summary><p id="rawOnly" class="mini"></p></details>
 <div class="toolbar"><label>限定两刊，各占一半先验<select id="pair"></select></label></div>
 <p id="paired"></p><p class="mini" id="pairdata"></p>
 </div>
 </div>
 </div>
 <p class="info" id="interpret"></p>
+</section>
+<section id="scope" hidden>
+<p class="info">四刊各占 25% 的先验。高能与引力比较 PRL、PRD、JHEP、JCAP。天文比较 ApJL、ApJ、A&amp;A、MNRAS。只适用于这两组候选集。</p>
+<div class="layout">
+<div class="pane">
+<h2>匿名英文节选</h2>
+<p class="mini">先在「期刊参照」填好七个分项。这里沿用相同分数。粘贴首版的研究问题、正文结果和限制，先去掉身份和刊名。下方输入不会联网。</p>
+<div class="toolbar"><label>同一主分类<select id="focusCat"><option value="">请选择支持的主分类</option></select></label>
+<label>七项初评分<output id="focusQ" class="big">—</output></label></div>
+<p class="mini" id="replayNote"></p><label for="excerpt">原文节选</label>
+<textarea spellcheck="false" autocomplete="off" id="excerpt" rows="8" placeholder="在此粘贴已去除作者和刊名的英文证据。关闭页面后不会保存。"></textarea>
+<div class="controls"><button id="goPanel">返回填写分数</button><button id="eraseText">清空原文</button></div>
+</div>
+<div class="pane" aria-live="polite">
+<h2>同领域四刊参照</h2>
+<table><thead><tr><th>期刊</th><th>分数</th><th>主题</th><th>直接联合</th><th>校准后</th></tr></thead><tbody id="focusResult"></tbody></table>
+<p class="mini" id="scopeNote"></p>
+<p id="scopeError" class="messages"></p>
+<div id="pairScope" hidden><h3>同方向两刊条件概率</h3><div id="pairValues"></div></div>
+<h3>如何理解</h3>
+<p>主题分量根据历年摘要用词估计读者群与课题的匹配，分数分量比较同刊校准样本中的内容分。两者都有不确定性。校准列用 2025 年样本重新估计两项强度，在 2026 年新样本上验证。两刊条件概率只在所列两刊内归一化。</p>
+<div class="info" id="scopeStat"></div>
+</div></div>
 </section>
 <section id="review" hidden>
 <p class="info">学术质量与可信度独立计算。空白表示未评，零分表示已核实的极低表现。仅有摘要时，三表均不计算整体分。</p>
@@ -80,10 +109,10 @@ td small{display:block;font-size:13px}th:nth-last-child(1){min-width:52px}.code{
 <p class="mini">代数界限把未评分项分别置于 0 和 100。结论是否成立由证据决定。数值等级以未舍入值判定。</p>
 </section>
 <section id="cases" hidden>
-<p class="info">这里只列封存后揭晓的留出组和开放组。实际去向按出版登记核对，名单外项显示原刊名或会议。分项依次为 S、I2、I3、I4、V、D、P。论文链接会打开外部网站。</p>
-<div class="toolbar"><label>检验组<select id="subset"><option value="all">全部</option><option value="test">分层留出</option><option value="open">开放</option></select></label>
+<p class="info">仅列各轮已揭晓的待测记录。2024 为 34 刊模型，2025 为四刊直接联合，2026 为四刊校准结果。实际去向按出版登记核对，名单外项显示原刊名或会议。分项依次为 S、I2、I3、I4、V、D、P。论文链接会打开外部网站。</p>
+<div class="toolbar"><label>检验组<select id="subset"><option value="all">全部</option><option value="test">2024 分层</option><option value="open">2024 开放</option><option value="matched">2025 四刊</option><option value="validation">2026 校准检验</option></select></label>
 <label>实际期刊<select id="journal"><option value="all">全部</option></select></label>
-<label>刊名首选<select id="hit"><option value="all">全部</option><option value="0">未命中</option><option value="1">命中</option></select></label>
+<label>刊名首选<select id="hit"><option value="all">全部</option><option value="0">未命中</option><option value="1">命中</option><option value="skip">弃评</option></select></label>
 <label>关键词<input id="query" type="search" placeholder="编号、主分类或证据"></label></div>
 <div class="split"><p id="count"></p><div class="controls"><button id="prev">上一页</button><button id="next">下一页</button></div></div>
 <div id="list"></div>
@@ -100,6 +129,7 @@ const percent=p=>p>0&&p<0.0005?"<0.1%":p<1&&p>0.9995?">99.9%":(100*p).toFixed(1)
 const options=(el,arr)=>arr.forEach(x=>el.add(new Option(x,x)));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function tab(name){
+ if(name==="scope")scoped();
  document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==name);
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===name)));
 }
@@ -129,6 +159,7 @@ function estimate(){
  const x=Math.max(0,Math.min(100,q-(shift?.offset||0)));
  $("q").textContent=fixed(q);$("adj").textContent=fixed(x);
  if(!shift?.usable)notes.push("共同参照不足，保留原分。");
+ else if(!shift.offset)notes.push("各刊偏移方向不一致，保留原分。");
  if(!head.by_category[cat])notes.push("该主分类使用较宽领域先验。");
  if(x<ll.span[0]||x>ll.span[1])notes.push("超出训练范围，结果属于外推。");
  const keys=Object.keys(classes).filter(j=>j!=="OTHER");
@@ -141,10 +172,18 @@ function estimate(){
  $("outside").textContent=pop?"名单外合计 "+percent(other)+"，各刊按全体样本计算。":"仅以名单内的 34 刊为参照。";
  const grouped=(v,c)=>keys.reduce((s,k)=>s+(classes[k]===c?v[k]:0),0)/(1-other);
  $("tier").innerHTML=["A","B","C"].map((c,i)=>row(["A  跨学科综合","B  影响或时效","C  专业及常规研究"][i],grouped(prior,c),grouped(p,c))).join("");
+ const mix=grouped(p,"A")+grouped(p,"B");
+ $("binary").textContent="两组判别　A 或 B "+percent(mix)+"　·　C "+percent(1-mix);
+ const raw=model.ll.raw;
+ const r0=["A","B","C"].map(k=>keys.reduce((t,j)=>t+(classes[j]===k?model.panel.base[j]:0),0)*Math.exp(-((q-raw.means[k])**2)/(2*raw.variance)));
+ const rz=r0.reduce((a,b)=>a+b,0);
+ $("rawOnly").textContent="忽略主分类，按训练组比例　"+["A","B","C"].map((k,i)=>k+" "+percent(r0[i]/rz)).join("　")+"。仅适用于分层比较。"+(q<raw.span[0]||q>raw.span[1]?"原分超出训练范围。":"");
  const m=model.pairs[$("pair").value], [a,b]=$("pair").value.split("/");
  const pa=1/(1+Math.exp(((x-m.means[a])**2-(x-m.means[b])**2)/(2*m.variance)));
  $("paired").textContent=a+" "+percent(pa)+"　·　"+b+" "+percent(1-pa);
  $("pairdata").textContent="训练篇数分别为 "+m.n[a]+"、"+m.n[b]+"。"+(Math.max(pa,1-pa)<.8?"未达到 80% 倾向阈值。":"达到 80% 倾向阈值。");
+ const ref=db.pairs[$("pair").value];
+ $("pairdata").textContent+="2024 年留出命中 "+ref.correct+"/"+ref.n+"（"+percent(+ref.accuracy)+"），全部猜样本较多的期刊可命中 "+percent(+ref.majority)+"。"+(+ref.strong_n?"达到 80% 的 "+ref.strong_n+" 篇中命中 "+ref.strong_ok+" 篇。":"没有达到 80% 的留出样本。");
  if(x<m.span[0]||x>m.span[1])notes.push("两刊比较超出标定范围。");
  if(q>=78&&q<82)notes.push("2024 分层组 78 至不足 82 分共 93 篇，A 或 B 组实际占 14.0%，模型均值为 27.0%。该分段模型高估了比例。");
  if(["JHEP/JCAP","PRD/JHEP","PRD/JCAP","PRX/PRL"].includes($("pair").value))notes.push("留出组中，这两刊的分数区分度接近随机。");
@@ -184,7 +223,8 @@ function search(){
  $("prev").disabled=page===0;$("next").disabled=start+10>=f.length;
  $("list").innerHTML=f.slice(start,start+10).map(r=>{
   const path="https://arxiv.org/pdf/"+encodeURIComponent(r.id)+"v1#page="+(r.pages.split(",")[0]||1);
-  return '<article class="entry"><div><p>'+esc(r.category)+' · '+esc(r.task)+'</p><a href="'+path+'" rel="noopener" target="_blank">'+esc(r.id)+'v1</a><small>页 '+esc(r.pages||"—")+'</small></div><div><p>'+esc(r.evidence)+'</p><small>'+esc(r.values.join(" · "))+'</small></div><div><p>首选 '+esc(r.first)+' → <a rel="noopener" target="_blank" href="https://doi.org/'+esc(r.doi)+'">'+esc(r.journal==="OTHER"?(r.registered_container||"名单外"):r.journal)+'</a></p><p class="prob">'+(r.q?"初评分 "+fixed(+r.q)+"　":"弃评，沿用先验　")+"首选概率 "+percent(+r.first_prob)+'</p>'+(r.q?'<button data-load="'+r.blind+'">代入分项</button>':"")+'</div></article>';
+  const groupTitle=({test:"2024 分层",open:"2024 开放",matched:"2025 四刊",validation:"2026 校准"})[r.split];
+  return '<article class="entry"><div><small>'+groupTitle+(r.flag?"　有识别风险":"")+'</small><p>'+esc(r.category)+' · '+esc(r.task)+'</p><a href="'+path+'" rel="noopener" target="_blank">'+esc(r.id)+'v1</a><small>页 '+esc(r.pages||"—")+'</small></div><div><p>'+esc(r.evidence)+'</p><small>'+esc(r.values.join(" · "))+'</small></div><div><p>'+(r.q?"首选 "+esc(r.first):"弃评")+' → <a rel="noopener" target="_blank" href="https://doi.org/'+esc(r.doi)+'">'+esc(r.journal==="OTHER"?(r.registered_container||"名单外"):r.journal)+'</a></p><p class="prob">'+(r.q?"初评分 "+fixed(+r.q)+"　首选概率 "+percent(+r.first_prob):"弃评，未计入有分样本")+'</p>'+(r.q?'<button data-load="'+r.blind+'">代入分项</button>':"")+'</div></article>';
  }).join("");
 }
 $("cases").addEventListener("input",()=>{page=0;search()});
@@ -192,9 +232,70 @@ $("prev").onclick=()=>{page--;search()};$("next").onclick=()=>{page++;search()};
 $("list").addEventListener("click",e=>{
  const b=e.target.dataset.load;if(!b)return;
  const r=records.find(x=>x.blind===b);
- $("cat").value=r.category;$("sample").value=r.split==="test"?"panel":"population";
- setPanel(r.values);tab("predict");window.scrollTo(0,0);
+ $("cat").value=r.category;$("focusCat").value=Object.hasOwn(db.topics,r.category)?r.category:"";$("sample").value=r.split==="test"?"panel":"population";
+ replayed=r.words?r:null;$("excerpt").value="";
+ setPanel(r.values);tab(r.words?"scope":"predict");window.scrollTo(0,0);
 });
+options($("focusCat"),Object.keys(db.topics).sort());$("focusCat").value="gr-qc";
+const softmax=v=>{const peak=Math.max(...v),a=v.map(t=>Math.exp(t-peak)),z=a.reduce((s,t)=>s+t,0);return a.map(t=>t/z)};
+const termRx=new RegExp(db.omit,"gi");
+function readWords(txt,terms){
+ const words=txt.replace(termRx," ").toLowerCase().match(/\b[a-z]{3,}\b/g)||[];
+ const counts=new Map();
+ for(const w of words){
+  const k=Object.hasOwn(db.spell,w)?db.spell[w]:w;
+  if(Object.hasOwn(terms,k))counts.set(k,(counts.get(k)||0)+1);
+ }
+ return counts;
+}
+const llSpan=()=>model.ll.norm.span;
+let replayed=null;
+function scoped(){
+ const c=$("focusCat").value, mdl=db.topics[c], fit=db.four;
+ const good=leaves.every(k=>$("x"+k).validity.valid&&$("x"+k).value!=="");
+ const q=good?leaves.reduce((s,k)=>s+weight[k]*$("x"+k).valueAsNumber,0)/90:0;
+ const shift=fit.offsets[fields[c]]?.offset||0;
+ const adj=Math.max(0,Math.min(100,q-shift));
+ $("focusQ").textContent=good?fixed(q):"—";
+ if(!mdl){
+  for(const id of ["focusResult","scopeNote","scopeStat","replayNote","pairValues"])$(id).textContent="";
+  $("pairScope").hidden=true;
+  $("scopeError").textContent="请先选择已测试的主分类。其他领域的论文不适用四刊模型。";
+  return null;
+ }
+ const counts=replayed&&replayed.category===c?new Map(Object.entries(replayed.words)):readWords($("excerpt").value,mdl.terms);
+ $("replayNote").textContent=replayed&&replayed.category===c?"已载入 "+replayed.id+" 的匿名词频。重新输入原文会替换词频。":"";
+ const n=[...counts.values()].reduce((s,x)=>s+x,0);
+ const terms=[...counts].map(([k,m])=>[(1+Math.log(m))*mdl.terms[k][0],mdl.terms[k]]);
+ const z=Math.sqrt(terms.reduce((s,[v])=>s+v*v,0))||1;
+ const a=mdl.labels.map(j=>-((adj-fit.means[j])**2)/(2*fit.variance));
+ const b=mdl.labels.map((j,i)=>mdl.intercept[i]+terms.reduce((s,[v,t])=>s+v*t[i+1],0)/z);
+ const ps=softmax(a),pt=softmax(b),pj=softmax(a.map((v,i)=>v+b[i]));
+ const grp=db.phys.includes(c)?"physics":"astronomy";
+ const [alpha,beta]=db.strengths[grp];
+ const pc=softmax(a.map((v,i)=>alpha*v+beta*b[i]));
+ const order=mdl.labels.map((_,i)=>i);
+ order.sort((i,j)=>good&&n?pc[j]-pc[i]:good?ps[j]-ps[i]:n?pt[j]-pt[i]:i-j);
+ $("focusResult").innerHTML=order.map(i=>'<tr><td>'+esc(mdl.labels[i])+'</td><td>'+(good?percent(ps[i]):"—")+'</td><td>'+(n?percent(pt[i]):"—")+'</td><td>'+(n&&good?percent(pj[i]):"—")+'</td><td>'+(n&&good?percent(pc[i]):"—")+'</td></tr>').join("");
+ $("scopeNote").textContent="匹配 "+n+" 个词次，含 "+counts.size+" 种不同词。"+(good?"比较分 "+fixed(adj)+"。":"");
+ $("scopeError").textContent=!good?"请先填齐七个初评分项。":n===0?"尚未匹配到研究主题词。":counts.size<8?"可用词太少，输出不稳定。":"";
+ $("scopeStat").textContent=db.note[db.phys.includes(c)?"physics":"astronomy"];
+ if(good&&(adj<llSpan()[0]||adj>llSpan()[1]))$("scopeError").textContent+=" 比较分超出校准区间。";
+ $("pairScope").hidden=!(n&&good);
+ if(n&&good){
+  const pairs=grp==="physics"?[["PRL","PRD"],["JHEP","JCAP"]]:[["ApJL","ApJ"],["A&A","MNRAS"]];
+  $("pairValues").innerHTML=pairs.map(([j,k])=>{
+   const v=pc[mdl.labels.indexOf(j)],w=pc[mdl.labels.indexOf(k)];
+   return "<p>"+esc(j)+" "+percent(v/(v+w))+"　·　"+esc(k)+" "+percent(w/(v+w))+"</p>";
+  }).join("");
+ }
+ return {labels:mdl.labels,ps,pt,pj,pc};
+
+}
+$("scope").addEventListener("input",()=>{replayed=null;scoped()});
+$("goPanel").onclick=()=>tab("predict");
+$("eraseText").onclick=()=>{replayed=null;$("excerpt").value="";scoped()};
+$("cat").addEventListener("change",()=>{replayed=null;$("focusCat").value=Object.hasOwn(db.topics,$("cat").value)?$("cat").value:""});
 setPanel(leaves.map(()=>80));full();search();
 </script>
 </body></html>

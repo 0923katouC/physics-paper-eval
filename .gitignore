@@ -12,3 +12,5 @@ private/
 !results/figures/*.pdf
 !docs/figures/*.pdf
 .env
+
+!docs/report.zh.pdf
