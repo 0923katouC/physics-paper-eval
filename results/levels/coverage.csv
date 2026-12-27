@@ -1,0 +1,7 @@
+arm,split,n,scored,abstained,recognized,leak
+old,fit,240,238,2,26,0
+old,holdout,480,480,0,47,0
+new,fit,240,238,2,16,0
+new,holdout,480,479,1,25,0
+level,fit,240,238,2,61,0
+level,holdout,480,480,0,113,0

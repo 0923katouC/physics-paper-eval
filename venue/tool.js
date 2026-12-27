@@ -169,7 +169,7 @@ function calculate(){
     $("error").textContent="";$("blank").hidden=true;$("report").hidden=false;
     $("method").replaceChildren();
     for(const k in current.methods)opt("method",names[k],k);
-    $("method").value=current.has_text?"combined":"v22";
+    $("method").value=current.has_text?"combined":"scores";
     $("save").disabled=false;display(true);
   }catch(err){markDirty();$("error").textContent=err.message}
 }

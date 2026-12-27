@@ -42,7 +42,7 @@ def compact(model):
 
 
 def format_row(values):
-    return " | ".join(f"{v:.12f}" for v in values)
+    return " | ".join(f"{v:.12f}" if v else "0" for v in values)
 
 
 def logistic(a):
@@ -99,6 +99,8 @@ def build(model):
     block=["方向 | 名称 | a | bS | b2 | b3 | b4 | bV | bD | bP","---|---|---:|---:|---:|---:|---:|---:|---:|---:"]
     for f in f_list:block.append(f"{indices[f]} | {f} | "+format_row(fields[f]))
     sections.append("\n".join(block))
+    if all(not any(row[4:]) for row in fields.values()):
+        sections.append("本次分项校准中，非负回归只给 S、I2 和 I3 分配了正系数。其余四项在本预测式中直接系数为零，仍按原权重进入 q。两个模型都须先完成全部七项评阅，不得按这些预测系数打分。")
     sections.append("""### 14.3 在主分类内分配刊名概率
 
 先按真实主分类选择唯一对应行，再按该行的方向编号使用上面的系数。下表左右两列的括号表示相对抽样份额。只用评分时，两模型都按下式分配。左列某刊概率为 p 乘该刊份额除以左列份额之和。右列某刊概率为 (1−p) 乘该刊份额除以右列份额之和。例如 gr-qc 只有 PRL 在左列，右列 PRD 占一半，因此 PRL 与 PRD 的概率分别为 p 和 (1−p)/2。只在这两刊间比较时，再分别除以 p+(1−p)/2。此条件化保留原设计份额，不会把两刊变成等先验。
@@ -112,6 +114,8 @@ def build(model):
             DESIGN[c,u] for u in POOL[c] if (CLASS[u]=="C")== (CLASS[j]=="C")))<1e-12 for j in POOL[c])
         block.append(f"{c} | {indices[f]} | {side(True)} | {side(False)}")
     sections.append("\n".join(block))
+    g=logistic(fields[FIELDS["gr-qc"]][0])
+    sections.append(f"试算校验。选择 gr-qc，七项均为 80 时，q 为 80，按总分基准得到 p = {logistic(one):.4f}，按分项校准得到 p = {g:.4f}。后者在五本候选刊中给 PRL {100*g:.2f}%、PRD {50*(1-g):.2f}%。若已知仅可能在这两刊发表，保留原份额后，PRL 占两刊概率和的 {100*g/(g+(1-g)/2):.2f}%。分母改变，物理分项未变。")
     sections.append("""### 14.4 何时加入英文主题
 
 有同一份去标识英文节选且可访问冻结模型时，可在项目中的 venue-calculator.html 使用“领域、七项与主题”，或运行 python -m venue predict 主分类 S I2 I3 I4 V D P --text anonymous.txt。还可用“只调整组内刊名”保持总分基准的分组概率，单独比较读者方向。词表来自独立历史摘要。禁止在没有实际运行模型的情况下估算关键词效应、替代模型系数或编造联合概率。若只有本文件，按第 14.2 和 14.3 节复算两种分数模型即可。

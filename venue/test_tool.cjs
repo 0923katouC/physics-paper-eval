@@ -23,6 +23,7 @@ const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<tol,a+" vs "+b);
     const cat=page.locator("#cat");
     assert.equal(await cat.locator("option").count(),26);
     assert.equal(await page.locator("#q").innerText(),"80.00");
+    assert.equal(await page.locator("#method").inputValue(),"scores");
     await page.screenshot({path:path.join(tmp,"opening.png"),fullPage:true});
     const names=await page.evaluate(()=>Object.keys(fields));
     let delta=0,checked=0;

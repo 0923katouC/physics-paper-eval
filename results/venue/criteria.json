@@ -1,0 +1,16 @@
+{
+  "cuts": {
+    "auc_lower": -0.03,
+    "loss_upper": 0
+  },
+  "method": "combined",
+  "passed": {
+    "accuracy": true,
+    "auc": true,
+    "primary": true,
+    "venue_probability": true,
+    "venue_top1": true
+  },
+  "reference": "v22",
+  "sample": "rated"
+}
