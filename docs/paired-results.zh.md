@@ -91,4 +91,13 @@
 - [首评与重评工作表](https://github.com/0923katouC/physics-paper-eval/commit/ef3f324) → [首评预测封存](https://github.com/0923katouC/physics-paper-eval/commit/11c5f28) → [重评预测封存](https://github.com/0923katouC/physics-paper-eval/commit/aef95d3) → [补充预测封存](https://github.com/0923katouC/physics-paper-eval/commit/4e522bc) → [揭晓标签](https://github.com/0923katouC/physics-paper-eval/commit/2f1d731)。
 - 逐篇表直接汇编[首评原始记录](../data/paired/codex_ratings.csv)、[重评原始记录](../data/paired/repeat_ratings.csv)、[首评预测](../results/paired/codex/summary.csv)、[重评预测](../results/paired/repeat/summary.csv)和[揭晓答案](../data/paired/outcomes.csv)。每行是一篇检验论文在一个版本下的记录。old、new、anchor 分别对应原版、v2.1 和证据分档版。q 为初评分，p_AB 为主组 A 或 B 的概率。弃评行不列正式预测。证据栏应用了[文字勘误](../data/paired/errata.csv)，首次提交和分数均保留。
 
-本报告沿用封存时的 DOI 刊名标签。出版登记的二次核验未全部完成。2022 年固定等级的追加试验已停止，未纳入。两轮均为同一模型家族使用匿名节选的回顾性评阅，不能解释为真实投稿录用率或物理正确率。
+## 出版登记与时间核查
+
+[逐篇登记表](../data/paired/registration.csv)覆盖 936 篇。初核有 934 篇直接匹配。另两篇经核查也与原期刊相符，没有变更分组和预测。
+
+- [2005.04706](https://arxiv.org/abs/2005.04706) 于 2015 年刊登于 Physical Review C，2020 年上传 arXiv。该卷使用[当时的印刷和电子刊号](https://www.ncbi.nlm.nih.gov/nlmcatalog/0250143)，已补入[刊号表](../data/issn.tsv)。它不满足首版早于出版的条件。
+- [2307.01423](https://arxiv.org/abs/2307.01423) 的卷期记录给出 eadn5227，快照 DOI 少了末位 7。[出版记录](https://doi.org/10.1126/sciadv.adn5227)与作者和研究对象相符。[勘误表](../data/paired/manual_doi.csv)保留两种写法。
+
+要求首版早于在线与可得的出版日期、首页未检出刊名或出版标志，共有 631 篇通过，其中校准 204 篇、检验 427 篇。检验主组通过 350/480，同层三刊通过 77/144。[敏感性结果](../results/paired/metrics.csv)还按评阅者报告的识别风险和可评性筛选，分母会继续减少。
+
+两轮均为同一模型家族使用匿名节选的回顾性评阅，不能解释为真实投稿录用率或物理正确率。另见[首版证据与长正文的三个案例](paired-physics.zh.md)。
