@@ -19,8 +19,8 @@ EXTRA="""
 .forest .art{width:168mm;margin-left:auto;margin-right:auto}
 .journals .art{width:161mm;margin-left:auto;margin-right:auto}
 table.dense th,table.dense td{padding:4px 5px;font-size:9.65pt}
-section:nth-of-type(2) td,section:nth-of-type(2) th{padding:3px 5px;font-size:9.6pt}
-section:nth-of-type(2) h2{margin-top:12px}
+section:has(table.left.narrow) td,section:has(table.left.narrow) th{padding:3px 5px;font-size:9.6pt}
+section:has(table.left.narrow) h2{margin-top:12px}
 .excerpt{border-top:1px solid #b4bfcd;margin-top:14px;padding-top:8px}
 .excerpt h2{margin-top:6px}
 span.eq{white-space:nowrap;font-family:Arial,ReviewHan,sans-serif}
@@ -70,6 +70,8 @@ def report(t,notes,demo=False):
     def add(tag,title,lead,body,css=""):
         if demo:tag="排版样本 / "+tag
         pages.append(page(len(pages)+1,tag,title,lead,body,css))
+    from venue.report import begin,extra as venue_extra
+    begin(add,notes,demo)
     m=t.metric
     o,b,c=[m(arm) for arm in BATCHES]
     first=t.delta("new",subset="old_new")
@@ -226,12 +228,13 @@ def report(t,notes,demo=False):
             """<p class="accent">两次独立上下文使用同一模型家族，仍可能共有知识和偏差。长正文重读还可能保留对前文的记忆。这些结果不等同于独立研究者之间的一致性。</p>""")
     from levels.report import extra
     extra(add,t,notes,demo)
+    venue_extra(add,notes,demo)
     case_html=""
     for d in notes.get("cases",[]):
         assert d["url"].startswith("https://arxiv.org/")
         case_html+=f'<div class="excerpt"><h2>{escape(d["heading"])}</h2><p><a href="{escape(d["url"])}">{escape(d["label"])}</a>　{escape(d["text"])}</p></div>'
     add("同篇证据复核","把分差追溯到具体的物理判断",note("caselead"),
-        case_html+f"""<p class="accent">每篇论文的基准版本、条件、具体判断和页码链接见<a href="{REPO}/blob/main/results/paired/codex_papers.csv">首评逐篇表</a>。真实期刊仅用于评估预测，不能反过来给论文改分。</p>""")
+        case_html+f"""<p class="accent">原文与推导见<a href="{REPO}/blob/main/docs/paired-physics.zh.md">三项长正文复核</a>和<a href="{REPO}/blob/main/docs/venue-physics.zh.md">八项首版核查</a>。案例按评阅中发现的疑点选取，不能据此估计总体出错率。</p>""")
     conversions=[]
     for k in BATCHES:
         v=json.loads((t.source/"codex/models.json").read_text())[k]

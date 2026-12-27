@@ -1,46 +1,93 @@
 # Physics Paper Eval · 物理与天文论文评价
 
-**当前推荐 v2.2**，恢复原学术权重，保留 v2.1 对 15 类物理与天文问题的细化。发表时贡献、当前价值、可信度和核心命题状态分别报告。
+将一篇论文的**物理贡献、命题可靠性与期刊去向**分别评价。v2.3 保留原学术权重和 15 类物理核查标准，新增按研究方向校准的概率计算、匿名评阅记录、预测封存和错例复查。累计测试 **2,705 篇去重论文**，目录覆盖 APS 系列、JHEP、JCAP 和主流天文期刊等 34 刊。
 
-[**下载最终版提示词**](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/prompts/physics-paper-eval-v2.2.txt) · [**两轮盲测与分领域表**](docs/paired-results.zh.md) · [分项权重](docs/weights.zh.md) · [版本下载](https://github.com/0923katouC/physics-paper-eval/releases)
+[**下载 v2.3 提示词**](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/prompts/physics-paper-eval-v2.3.txt) · [**离线计算器**](https://github.com/0923katouC/physics-paper-eval/releases/download/v2.3.0/venue-calculator.html) · [**20 页报告**](docs/paired-report.zh.pdf) · [**完整使用包**](https://github.com/0923katouC/physics-paper-eval/releases/download/v2.3.0/physics-paper-eval-v2.3.0.zip) · [单篇操作](docs/workflow.zh.md)
 
-## 80 分能区分哪些期刊？
+## 这次提高了多少
 
-在 2023 年首评中，原版给 PRL、PRD、JHEP 和 JCAP 的初评分中位数分别为 **84.2、80.5、80.7 和 81.2**。四刊的分数区间有重叠。同为 80 分的论文，仍要结合研究问题、证据和读者群判断去向。
+同一批 2022 年首版论文中，480 篇有 479 篇可评。给定真实研究主分类，模型先判断 A 或 B 组与 C 组，再在该分类的 2 至 9 本候选刊内选首刊。A 或 B 包括 Nature、Science、PRL、PRX、ApJL 等，C 包括 PRD、JHEP、JCAP、ApJ 等。两侧在每个主分类各占一半。
 
-![八本物理与天文期刊的首评和独立重评分布，比较原版、v2.1 与证据分档版](docs/figures/paired-journals.svg)
+| 模型 | 分组命中 | 同分类 AUC | 分组对数损失 | 首选刊名命中 |
+|---|---:|---:|---:|---:|
+| 只看期刊配额 | 240/479（50.1%） | 0.500 | 0.6931 | 176/479（36.7%） |
+| 只用 v2.2 总分 | 333/479（69.5%） | 0.769 | 0.5865 | 197/479（41.1%） |
+| 分项与领域校准 | 350/479（73.1%） | 0.811 | 0.5489 | 208/479（43.4%） |
+| **分项、领域与主题** | **359/479（74.9%）** | **0.823** | **0.5171** | **222/479（46.3%）** |
 
-左图为首评，右图为独立重评。圆点表示中位数，横线表示第 25 至 75 百分位，括号内为论文篇数。每轮均取三版共同有分的 478 篇主组论文，图中选取其中八刊。**证据分档版是实验对照，v2.2 未单独盲测。**
+联合模型比总分基准多判对 **26 篇分组、25 篇首选刊名**。分组净增 5.43 个百分点，配对 95% 区间为 +2.09 至 +8.56。首选刊名净增 5.22 个百分点，区间为 +1.67 至 +8.56。AUC 衡量同一主分类内的排序，越高越好。对数损失衡量预测概率的误差，越低越好。
+
+![十二方向总分基准与联合模型在期刊分组和首选刊名上的命中率与配对重抽区间](docs/figures/venue-fields.svg)
+
+蓝色为总分基准，紫色为联合模型。左图判断组别，右图判断具体刊名。宇宙学、粒子实验与格点各多判对 6 篇分组。引力与相对论少判对 2 篇，高能天体物理、量子信息与基础、原子光学与应用各少判对 1 篇。
+
+[主检验和误判](docs/venue-results.zh.md) · [12 方向、26 主分类与 34 刊明细](docs/venue-tables.zh.md) · [原始预测](results/venue/predictions.json) · [逐篇证据](results/venue/papers.csv) · [模型与归一化](docs/venue-model.zh.md) · [复算](docs/venue-reproduce.zh.md)
+
+## 学术初评分只有 80 分，能判断期刊吗？
+
+![八刊在完整 v2.2、固定等级和联合模型定位读数上的中位数和四分位范围](docs/figures/venue-separation.svg)
+
+左图是初评分 $q$，中图是独立评阅者按固定等级给出的原分，右图是联合模型的期刊定位读数 $J$。每行圆点为中位数，横线为四分位范围。
+
+- 完整 v2.2 的两组初评分中位数相差 **4.67 分**。在另一项原版对照里，逐项先判等级把分差从 5.18 拉到 9.91 分，同分类 AUC 却从 0.769 降至 0.730。固定等级保留为实验选项。
+- 令 $J$ 等于论文属于 A 或 B 组的条件概率乘以 100。两组 $J$ 中位数相差 **41.29 点**。这个差距反映对期刊去向的判断，学术权重与物理分不变。
+- 在 gr-qc 的五本候选刊中，七项均为 80 时，分项校准给 PRL 47.46%、PRD 26.27%。若已知只在这两刊发表，按两刊概率之和重新归一，PRL 占 64.37%。[四篇接近 80 分的实际错例](docs/venue-results.zh.md)说明了单篇判断的风险。
 
 <details>
-<summary>展开全部 34 刊的分数分布</summary>
+<summary>只在把握较大时判断，能覆盖多少论文？</summary>
 
-![34 本期刊按原版首评中位数排列，两轮共用相同横轴](docs/figures/paired-all-journals.svg)
+![两组预测的概率可靠性与不同门槛下的作答覆盖率](docs/figures/venue-reliability.svg)
 
-按原版首评中位数排列，便于对照同一本刊在两轮中的位置。部分刊物只有两至四篇，样本中位数不能当作期刊排名。
+置信度达到 80% 时，联合模型对 181 篇作答，判对 160 篇，命中率 88.4%，覆盖率 **37.8%**。其余 298 篇留作复核。不要把这项选择性命中率当作全样本表现。[五个门槛与区间](results/venue/selective.csv)
 
 </details>
 
-## 使用最终版
+## 如何使用
 
-单篇评价时，将[完整提示词](prompts/physics-paper-eval-v2.2.txt)与论文一起提交，写明受评版本和问题。严格盲评时仅提交[匿名初读规则](prompts/blind-v2.2.zh.md)和去标识的首版材料，先保存评分与依据，再讨论期刊。
+1. **评价论文**。将[工作流提示词](prompts/physics-paper-eval-v2.3.txt)与论文一起提交，注明受评版本与知识截止日。分别记录发表时学术质量、当前学术质量、可信度和核心命题状态。
+2. **盲评与定位**。先用[去标识材料](docs/workflow.zh.md)独立评阅，封存七项与证据，再打开离线工具。没有主题材料时使用分项校准，另有匿名英文正文时可加入主题。工具支持按领域、期刊和改对或改错的记录查阅原文页码。
+3. **核验实际物理价值**。用[命题核查表](prompts/claim-check.zh.md)追踪前序、复现、限制与反例。可参考[八个单位和计算口径案例](docs/venue-physics.zh.md)、[三项物理推导复核](docs/paired-physics.zh.md)和[158 对后续使用记录](docs/usage.zh.md)。
 
-| 评分项 | 问题重要性 S | 创新性 I | 成果用途 V | 设计 D | 同期需求 H | 清晰度 P |
+| 学术评分项 | 问题重要性 S | 创新性 I | 成果用途 V | 设计 D | 同期需求 H | 清晰度 P |
 |---|---:|---:|---:|---:|---:|---:|
-| v2.2 | 25% | 35% | 20% | 13% | 5% | 2% |
+| 原版、v2.2、v2.3 | 25% | 35% | 20% | 13% | 5% | 2% |
 
-创新性内部的前序差异、跨过的障碍、知识增量和成立范围分别为 25%、10%、55%、10%。匿名初读不计 I1、H，权重覆盖率 86.25%。[机读权重](paper_eval/rubric.json)使用 `v1`。三表输入示例为 `python -m paper_eval score examples/v2.2.json`。
+创新性内的前序差异、障碍、知识增量和成立范围分别占 25%、10%、55%、10%。匿名初读不计 I1、H，权重覆盖率 86.25%。[权重与分项依据](docs/weights.zh.md) · [机读权重](paper_eval/rubric.json) · [校准参数](results/venue/model.json)
 
-## 两轮同篇盲测
+本轮完整盲评实际使用[封存的 v2.2](prompts/physics-paper-eval-v2.2.txt)。v2.3 沿用第一至十三节，在第十四节加入已检验的两种评分模型换算式。联合预测还需要离线工具中的历史主题词表。新增排版与使用说明没有另行盲测。
 
-两轮各用三个独立的 Codex 上下文评阅同一批 936 篇文章。下表只比较原版与 v2.1 均可评分的 2023 年主组论文。在每个主分类中，A 或 B 组与 C 组原定各占一半。A 组为 Nature 和 Science，B 组含 PRL、PRX 和 ApJL 等，C 组含 PRD、JHEP、JCAP 和 ApJ 等。[完整分组](data/journals.tsv)按编辑定位预设。两轮共享论文。
+```sh
+python -m pip install -r requirements.txt
+python -m venue predict gr-qc 80 80 80 80 80 80 80 --pair PRL/PRD
+python -m paper_eval score examples/v2.2.json
+python -m venue.verify
+```
+
+## 测试与揭晓顺序
+
+新试验在 2020 年的 240 篇材料上校准，用 480 篇未参与过先前试验的 2022 年论文检验。2019 和 2021 年的 46,998 篇摘要只用于训练词表，未计入评阅篇数。此前中断的 568 条原始评阅逐字节保留。四个版本均完成 720 篇，先保存原始判断、模型和预测，最后核对真实期刊。
+
+[试验方案](docs/venue-protocol.zh.md) → [前三版评分](https://github.com/0923katouC/physics-paper-eval/commit/4af5a13) → [完整 v2.2 评分](https://github.com/0923katouC/physics-paper-eval/commit/f52d3ce) → [预测封存](https://github.com/0923katouC/physics-paper-eval/commit/5c01843) → [揭晓标签](https://github.com/0923katouC/physics-paper-eval/commit/b01af03) → [出版登记复核](data/levels/registration.csv)
+
+## 2023 年两轮同篇盲测
+
+[两轮结论](docs/paired-results.zh.md) · [三版及分级版详表](docs/paired-tables.zh.md) · [离线对照工具](https://github.com/0923katouC/physics-paper-eval/releases/download/v2.3.0/paired-comparison.html)
+
+![八刊两次独立评阅的原分分布](docs/figures/paired-journals.svg)
+
+首评和独立重评各自采用同批 936 篇论文，每个版本使用单独的 Codex 上下文。下表比较原版与 v2.1 都可评分的 2023 年主组论文。两个轮次共享文章。
 
 | 轮次 | 原版命中 | v2.1 命中 | 原版对数损失 | v2.1 对数损失 |
 |---|---:|---:|---:|---:|
 | 首评 | 336/478 | 336/478 | 0.57592 | 0.58596 |
 | 独立重评 | 335/479 | 337/479 | 0.58571 | 0.58290 |
 
-两轮中完整版本的概率损失差方向相反，95% 区间均含零。单独换成 v2.1 权重，两轮损失均略增。v2.2 据此恢复原权重，本次合并后的提示词未单独重测。2022 年固定等级试验未完成，不计入结论。
+两轮中完整版本的概率损失差方向相反，95% 区间均含零。单独换成 v2.1 权重，两轮损失均略增。v2.2 据此恢复原权重。完整 v2.2 与固定等级版均在上文的独立样本上接受检验。
+
+<details>
+<summary>展开旧两轮的领域对比和 34 刊原分分布</summary>
+
+![旧两轮的 34 刊分布](docs/figures/paired-all-journals.svg)
 
 ### 12 个方向的期刊定位命中率
 
@@ -59,9 +106,11 @@
 
 [12 个方向对照](results/paired/fields.csv) · [首评逐篇表](results/paired/first-reading.csv) · [重评逐篇表](results/paired/second-reading.csv) · [预设方案](docs/paired-protocol.zh.md) · [统计与分解公式](docs/paired-principles.zh.md)
 
+</details>
+
 ## v2.1 历史实验与工具
 
-以下 1,289 篇研究、34 刊预测和旧计算器按发布时权重封存。旧计算器的评分与预测都沿用 v2.1 权重，使用 v2.2 时请按最终版第十四节选择历史参照，避免直接套用旧阈值。
+以下 1,289 篇研究、34 刊预测和旧计算器按发布时权重封存。旧计算器的评分与预测都沿用 v2.1 权重，使用新版时请按 v2.3 第十四节的校准参数与候选集试算。
 
 [历史提示词](prompts/physics-paper-eval-v2.1.txt) · [原测试报告](docs/report.zh.pdf) · [v2.1 离线计算器](https://raw.githubusercontent.com/0923katouC/physics-paper-eval/main/calculator.html) · [历史逐篇记录](results/all_papers.csv)
 
@@ -105,9 +154,9 @@ python -m scripts.validate verify
 
 七项顺序为 S、I2、I3、I4、V、D、P。需要重放全部概率、复建抽样框、训练主题模型或检验浏览器时，参阅[复算、数据字典与重评说明](docs/reproduce.zh.md)。
 
-## 协议与揭晓顺序
+## 历史协议与揭晓顺序
 
-每轮先保存评阅、代码和预测，再打开待测论文的真实去向。链接指向对应的 Git 提交，封存文件列出 SHA-256 校验值。版本历史可核查文件顺序。本研究由同一名 AI 回顾性评阅，可能存在内容识别、期刊线索、选段偏差与发表时间偏差。
+每轮先保存评阅、代码和预测，再打开待测论文的真实去向。链接指向对应的 Git 提交，封存文件列出 SHA-256 校验值。版本历史可核查文件顺序。此前三轮使用 AI 回顾性评阅，可能存在内容识别、期刊线索、选段偏差与发表时间偏差。
 
 | 实验 | 设计与抽样 | 评分 | 预测 | 揭晓 |
 |---|---|---|---|---|
@@ -119,8 +168,8 @@ python -m scripts.validate verify
 
 [34 刊目录](data/journals.tsv)涵盖 APS 系列、JHEP、JCAP、天文主流刊及跨学科刊。[NASA ADS 目录](https://adsabs.harvard.edu/abs_doc/journals1.html)用于[核对期刊代码](data/ads_directory.csv)，ApJ 和 ApJL 共用代码。文章来自 [Cornell arXiv 第 317 版快照](https://www.kaggle.com/datasets/Cornell-University/arxiv/versions/317)及对应首版 PDF。逐篇以 [Crossref 登记](https://www.crossref.org/documentation/retrieve-metadata/rest-api/)和出版方资料核对发表载体，未逐篇调用 ADS API。
 
-本项目估计的是已发表样本中的去向，未收集投稿与拒稿记录，不能解释为录用率。物理价值以可定位的知识增量、适用范围和后续独立证据为依据。目前有命题案例、后文用途核查与传播指标，尚无经过验证的物理价值真值标签。
+2022 年新增 480 篇的期刊记录全部与登记吻合。目录共 34 刊，每个方向的候选组合和配额不同。各评阅上下文同属一个模型家族，可能存在记忆和识别偏差。本项目估计的是已发表样本中的去向，未收集投稿与拒稿记录，不能解释为录用率。物理价值以可定位的知识增量、适用范围和后续独立证据为依据。目前有命题案例、后文用途核查与传播指标，尚无经过验证的物理价值真值标签。
 
 仓库原创代码、提示词、文档及自制结果按 [MIT](LICENSE) 开放。arXiv 快照元数据采用 CC0。第三方论文、期刊资料及字体保留各自许可。仓库不分发论文全文。
 
-**English.** A Chinese-language research rubric and reproducible benchmark for physics and astronomy. The evaluation separates scientific contribution, present-day value, reliability and publication venue. The offline calculator runs locally. See the [methods](docs/protocol.zh.md), [results](docs/results.zh.md) and [time-split validation](docs/forecast.zh.md).
+**English.** Physics Paper Eval separates scientific contribution, reliability and publication venue. The new benchmark uses 480 held-out papers across 26 subject categories and 34 journals. On 479 scorable papers, group accuracy rose from 69.5% to 74.9% and first-choice venue accuracy from 41.1% to 46.3%. The estimates are conditional on a balanced published sample. [Protocol](docs/venue-protocol.zh.md) · [Reproduction](docs/venue-reproduce.zh.md) · [Release](https://github.com/0923katouC/physics-paper-eval/releases/tag/v2.3.0)

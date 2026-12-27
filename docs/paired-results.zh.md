@@ -1,8 +1,10 @@
 # 两轮同篇盲测结果
 
-**两轮都没有显示 v2.1 的完整提示词具备稳定的期刊预测优势。** 把分项来源保持不变，单独换成 v2.1 权重，两轮的平均对数损失都略有增加。因此[最终版 v2.2](../prompts/physics-paper-eval-v2.2.txt)恢复原学术权重，保留 v2.1 针对 15 类物理与天文问题的核查标准。
+**两轮都没有显示 v2.1 的完整提示词具备稳定的期刊预测优势。** 把分项来源保持不变，单独换成 v2.1 权重，两轮的平均对数损失都略有增加。因此[合并版 v2.2](../prompts/physics-paper-eval-v2.2.txt)恢复原学术权重，保留 v2.1 针对 15 类物理与天文问题的核查标准。
 
 [首评逐篇表](../results/paired/first-reading.csv) · [独立重评逐篇表](../results/paired/second-reading.csv) · [两轮主要指标](../results/paired/two-rounds.csv) · [分领域数据](../results/paired/fields.csv)
+
+完整 v2.2 后来在另一批 480 篇留出论文上接受[独立检验](venue-results.zh.md)。下文只讨论较早的两轮同篇试验。
 
 ## 原版与 v2.1 的直接比较
 
