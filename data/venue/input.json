@@ -1,0 +1,11 @@
+{
+  "files": {
+    "cards.jsonl": "476b296b259722f2cfd0add9333b6825da3196d6becdc3dc576e8fd9d738471b",
+    "guide.md": "77a0ac0336b6251a6ffa0b071fd2544fa406646e050845d9214af2f1efbe320d",
+    "read.py": "bb6780501499ef200fb5590ccaee02f0be0756997f65bd261e15188ef9e0bbcd",
+    "rubric.txt": "8310cf41d65770a48811f592a735afed2b65ba1d7c270738b83de2b13dd2e226"
+  },
+  "n": 720,
+  "packets": "01e230c0228b71235c6265841f4c80bfbcbfd05e214e566317a83151838e3388",
+  "seed": "physics-venue-v22-r1"
+}
