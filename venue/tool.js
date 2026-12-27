@@ -257,7 +257,8 @@ function setup(){
     schema:"physics-paper-eval/v2.3",selected:$("method").value,design:"按主分类限定候选期刊，两组各半",
     ...current},null,2),"application/json")};
   $("rubric").onclick=()=>download("physics-paper-eval-v2.2.txt",cfg.prompt,"text/plain;charset=utf-8");
-  $("promptText").textContent=cfg.prompt;
+  $("latest").onclick=()=>download("physics-paper-eval-v2.3.txt",cfg.updated,"text/plain;charset=utf-8");
+  $("promptText").textContent=cfg.prompt;$("latestText").textContent=cfg.updated;
   $("catalog").append(table(["主分类","候选刊"],Object.entries(fit.shares).map(([k,v])=>
     [k,Object.keys(v).map(j=>j+" ("+classes[j]+")").join("、")])));
   $("stats").append(table(["模型","分组命中","首选命中","分组损失"],cfg.metrics.filter(v=>v.sample==="rated").map(v=>

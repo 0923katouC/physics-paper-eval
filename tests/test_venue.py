@@ -7,6 +7,8 @@ from scipy.special import expit
 from paired.draw import quota
 from paper_eval.catalog import CLASS
 from venue.evaluate import compare, fractions, descriptive
+from venue.prompt import build, verify_compact
+from venue import PROMPT
 from venue.model import NAMES, fit, predict, raw, components, distribute
 from venue.text import tokenize, POOL, DESIGN, side_logit
 
@@ -98,6 +100,16 @@ class ConditionalModel(unittest.TestCase):
         self.assertTrue(all(0<=r["sensitivity"]<=1 and 0<=r["specificity"]<=1 for r in m.values()))
         with self.assertRaises(ValueError):
             predict(dict(self.case,field="out_of_scope"),self.fitted)
+
+    def test_standalone_prompt(self):
+        n,delta=verify_compact(self.fitted)
+        self.assertEqual(n,120)
+        self.assertLess(delta,1.e-9)
+        doc=build(self.fitted)
+        score_block=lambda t:t.split("## 一 基本原则")[1].split("## 十四 ")[0]
+        self.assertEqual(score_block(doc),score_block(PROMPT.read_text(encoding="utf8")))
+        for cat in POOL:
+            self.assertEqual(doc.count("\n"+cat+" | F"),1)
 
 
 if __name__=="__main__":unittest.main()

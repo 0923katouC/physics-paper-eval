@@ -74,7 +74,7 @@ footer{padding:16px 0 32px;border-top:1px solid var(--line)}
 <body>
 <header><div>
   <div class="brand"><div><div class="wordmark">PHYSICS PAPER EVAL　 /　 2.3</div><h1>物理与天文论文评价</h1></div>
-  <div class="row"><span class="note" style="margin:0">本机计算 · 无需联网</span><button id="rubric">保存 v2.2 提示词</button></div></div>
+  <div class="row"><span class="note" style="margin:0">本机计算 · 无需联网</span><button id="latest">保存 v2.3 提示词</button></div></div>
   <nav aria-label="功能"><button aria-pressed="true" aria-controls="calc">单篇定位</button><button aria-pressed="false" aria-controls="explore">盲测复查</button><button aria-pressed="false" aria-controls="guide">使用说明</button></nav>
 </div></header>
 <main>
@@ -140,7 +140,8 @@ footer{padding:16px 0 32px;border-top:1px solid var(--line)}
  <p>当两组概率都低于 80% 时，优先复查物理前提和读者群。高概率也可能出错。用“盲测复查”对照同领域样本和错例，避免用刊名反推一篇论文的可信度或当前科学价值。</p>
  <details><summary>分组、方向与候选刊</summary><div id="catalog"></div></details>
  <details><summary>冻结检验的各模型表现</summary><div id="stats"></div></details>
- <details><summary>完整评价提示词 v2.2</summary><pre id="promptText"></pre></details>
+ <details><summary>工作流提示词 v2.3</summary><p>第一至十三节保留 v2.2 评分规则。新的第十四节可直接代入七项，计算总分基准与分项校准概率。主题预测需使用本工具。此次实际评阅使用完整 v2.2。</p><pre id="latestText"></pre></details>
+ <details><summary>盲评时使用的完整 v2.2</summary><p><button id="rubric">保存 v2.2 提示词</button></p><pre id="promptText"></pre></details>
  <p class="note">计算不向外部服务器发送数据。导出只包含分项、概率与计算说明。点击外部论文链接时浏览器会打开相应网站。网页试算没有独立存证功能，新的盲测请使用项目中的分阶段命令。</p>
 </section></main>
 <footer>Physics Paper Eval　·　内容规则 v2.2　·　主分类内配额校准　·　<a href="https://github.com/0923katouC/physics-paper-eval" target="_blank" rel="noopener noreferrer">代码与数据</a></footer>

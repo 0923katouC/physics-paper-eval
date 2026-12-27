@@ -9,6 +9,7 @@ from paper_eval.score import LEAVES, RULES
 from venue import HERE, OUT, PROMPT
 from venue.text import COEFFICIENTS, FIELDS
 from venue.use import RISK
+from venue.prompt import build as standalone, DEST
 
 FILE=ROOT/"venue-calculator.html"
 
@@ -18,7 +19,7 @@ def render(model,cases,metrics,output):
              labels={k:RULES["labels"][k] for k in LEAVES},
              keys=list(LEAVES),w=[RULES["v1"][k] for k in LEAVES],
              parameters=model,metrics=metrics,cases=cases,
-             prompt=PROMPT.read_text(encoding="utf8"),risk=RISK.pattern.removeprefix("(?i)"))
+             prompt=PROMPT.read_text(encoding="utf8"),updated=standalone(model),risk=RISK.pattern.removeprefix("(?i)"))
     base=(HERE/"tool.html").read_text(encoding="utf8")
     raw=json.dumps(cfg,ensure_ascii=False,separators=(",",":"),allow_nan=False)
     raw=raw.replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
@@ -45,6 +46,7 @@ def build(output):
         data.append({k:r[k] for k in ("id","journal","category","q","v22_p_AB","combined_p_AB","group_change",
                      "venue_change","combined_first","v22_first","pages","evidence","flag","v1_url","doi_url",
                      "combined_correct","combined_exact","strict",*LEAVES)})
+    assert DEST.read_text(encoding="utf8")==standalone(model)
     assert len(data)==480 and len(metrics)==52
     assert sum(t["q"]!="" for t in data)==int(next(r["n"] for r in metrics if r["sample"]=="rated"))
     render(model,data,metrics,output)
