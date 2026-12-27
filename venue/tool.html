@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>物理与天文论文评价 · 期刊定位</title>
+<style>
+:root{color-scheme:light;--navy:#153c60;--accent:#12645e;--ink:#172c3c;--gray:#496071;--line:#c7d2dc;--pale:#eff4f8;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif;background:#f5f7f8;font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1160px,calc(100% - 64px));margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.brand,.row,nav,.caseTools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.brand{justify-content:space-between;padding:23px 0 18px}.wordmark{font-size:12px;letter-spacing:.13em;color:var(--accent);font-weight:600}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,3vw,28px);font-weight:600;letter-spacing:.028em;line-height:1.25;margin-top:5px;color:var(--navy)}
+h2{font-size:19px;line-height:1.4;font-weight:600;letter-spacing:.02em;color:var(--navy)}
+h3{font-size:15px;font-weight:600;color:var(--navy)}a{color:var(--navy);text-underline-offset:3px}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%}
+input,select,textarea{background:white;border:1px solid #a7b7c4;border-radius:5px;padding:8px 10px}
+button{cursor:pointer;border:1px solid #abbcc9;background:white;color:var(--navy);padding:7px 13px;border-radius:5px}
+button:hover{background:var(--pale)}button.primary{background:var(--navy);color:white;border-color:var(--navy)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #4687b5;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+nav{gap:24px}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 3px;font-weight:500}
+nav button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+main{margin:24px auto 20px}.split{display:grid;grid-template-columns:minmax(330px,.88fr) minmax(405px,1.12fr);gap:20px;align-items:start}
+article,aside,.block{background:white;padding:23px 26px;border:1px solid #d1dbe2;border-radius:8px;min-width:0}
+.note,.sub,footer{font-size:13px;color:var(--gray)}.note{margin-top:10px;line-height:1.65}.sub{margin-top:4px}
+select{width:100%}label{display:block}form>label,form details{margin-top:18px}
+.form-title{display:block;color:var(--navy);margin-bottom:6px;font-weight:500}.between{justify-content:space-between}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.score-head,.scoreLine{display:grid;grid-template-columns:1fr 61px 80px;gap:10px;align-items:center}
+.score-head{margin-top:18px;padding-bottom:6px;font-size:13px;color:var(--gray)}
+.scoreLine{border-top:1px solid #e0e6eb;padding:6px 0}
+.scoreLine input{min-width:0;text-align:right;padding:5px;font-size:16px}
+.scoreLine label{display:flex;align-items:baseline;gap:4px}.symbol{display:inline-block;flex-shrink:0;width:27px;color:var(--accent);font-variant-numeric:tabular-nums}
+.score-head span:not(:first-child),.scoreLine>span{text-align:right}
+textarea{width:100%;resize:vertical;font-size:14px;min-height:105px;display:block;margin:9px 0 6px}
+summary{cursor:pointer;color:var(--navy);font-weight:500}details>p{margin-top:9px}
+.actions{margin-top:19px}#apply{flex:1;min-width:130px}
+#guideMsg:empty,#error:empty{display:none}#error{color:#9e3923}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0 12px}
+.result{padding:12px 0;border-top:2px solid var(--navy);border-bottom:1px solid var(--line)}
+.result+div{border-top-color:var(--accent)}
+.big{font-size:clamp(27px,4vw,38px);line-height:1.35;color:var(--navy);letter-spacing:-.025em}
+.result+div .big{color:var(--accent)}
+.notice{border-left:3px solid var(--accent);background:#edf6f4;color:#1a4c49;font-size:14px;padding:10px 13px;margin:12px 0;overflow-wrap:anywhere}
+.notice.warn{border-color:#a34b2d;background:#fcf4ed;color:#773a22}
+table{border-collapse:collapse;width:100%;font-size:14px;color:black}
+td,th{border-bottom:1px solid #dce4ea;padding:7px 6px;text-align:right;font-weight:400}
+td:first-child,th:first-child{text-align:left}th{background:#f1f5f8}
+tr.picked td{background:#edf6f4}#methods{margin-top:12px}
+#probabilities{width:100%;margin-top:9px;display:block;overflow:visible;background:#fff}
+#probabilities text{font:13px Arial,"PingFang SC",sans-serif;fill:#000;font-weight:400}
+#meta{margin-top:12px}#compare{margin-top:16px}
+#coeff{margin-top:14px}#coeff table{margin:12px 0}
+#pairs .row select{width:auto;flex:1 1 80px}#pairs{margin-top:16px}
+#pairs .row{margin-top:12px}#pairResult{margin-top:6px}
+.caseTools{margin:18px 0}.caseTools label{flex:1 1 185px;min-width:0}.caseTools input{width:100%}
+#caseList{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.case{padding:17px 20px;border:1px solid var(--line);border-radius:7px;overflow-wrap:anywhere;background:white}
+.case .outcome{color:#105d57}.case .miss{color:#8a351e}.case p{margin-top:7px}.case a{font-size:14px}
+.case .row.between{gap:5px}.case .sub{font-size:13px}.case h3{font-weight:500}
+#compareTable{max-width:820px;margin-top:14px}.guide{width:min(100%,880px);margin:0 auto}
+.guide h2{margin:16px 0 6px}.guide h2:first-child{margin-top:0}.guide p{margin:9px 0}
+.guide details{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}
+.guide table{overflow-wrap:anywhere}.guide pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.74;max-width:100%}
+footer{padding:16px 0 32px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:865px){.split{grid-template-columns:1fr}main,header>div,footer{width:calc(100% - 36px)}#caseList{grid-template-columns:1fr}.caseTools label{flex:1 1 160px}.row.between h2{font-size:18px}}
+@media(max-width:520px){body{font-size:14px}article,aside,.block,.case{padding:15px 14px}main,header>div,footer{width:calc(100% - 24px)}.brand{padding:17px 0 9px}.brand>.row{gap:6px}nav{gap:17px}nav button{font-size:14px;padding:8px 0}main{margin-top:14px}button,input,select,summary{min-height:42px}summary{padding:6px 0}input,select,textarea{font-size:16px}button{padding:7px 10px}.score-head,.scoreLine{grid-template-columns:1fr 51px 61px;gap:7px}.scoreLine{padding:4px 0}.scoreLine input{padding-right:4px}.symbol{width:24px}.figures{gap:10px}.sub,.note{font-size:13px}th,td{font-size:12px;padding:7px 3px}.caseTools label{flex:1 1 120px}#compareTable th,#compareTable td{font-size:11px}#method{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><div><div class="wordmark">PHYSICS PAPER EVAL　 /　 2.3</div><h1>物理与天文论文评价</h1></div>
+  <div class="row"><span class="note" style="margin:0">本机计算 · 无需联网</span><button id="rubric">保存 v2.2 提示词</button></div></div>
+  <nav aria-label="功能"><button aria-pressed="true" aria-controls="calc">单篇定位</button><button aria-pressed="false" aria-controls="explore">盲测复查</button><button aria-pressed="false" aria-controls="guide">使用说明</button></nav>
+</div></header>
+<main>
+<section id="calc" class="split">
+<article>
+  <h2>匿名初读记录</h2><p class="sub">按完整 v2.2 先独立给分，再核对期刊。下方预填 80 分演示。</p>
+  <form id="sheet">
+  <label><span class="form-title">arXiv 主分类</span><select id="cat"></select></label>
+  <div class="score-head"><span>初读分项</span><span>原权重</span><span>分数</span></div>
+  <div id="leaves"></div>
+  <label for="words"><span class="form-title">匿名英文正文节选（可选）</span></label>
+  <textarea id="words" placeholder="粘贴首版研究问题、结果、对照与限制。请先删除题名、署名、出处和参考文献。" spellcheck="false" autocomplete="off"></textarea>
+  <p class="sub" id="topicStatus" role="status">正在准备主题模型</p>
+  <div class="actions row"><button class="primary" id="apply" type="submit">计算期刊定位</button><button type="button" id="reset">还原示例</button></div>
+  <p class="note" id="error" role="alert"></p>
+  <p class="note" id="guideMsg" role="status"></p>
+  </form>
+  <details id="importBox" style="margin-top:16px"><summary>导入已封存的评阅或匿名材料</summary>
+  <p class="note">支持工作流生成的 review.json、card.json 和单篇评阅 JSON。导入评阅时不会带入此前文本。</p>
+  <input id="inputFile" type="file" accept=".json,application/json" style="margin-top:10px;width:100%"></details>
+</article>
+<aside>
+ <div class="row between"><h2>内容与发表去向</h2><button id="save">导出结果</button></div>
+ <div id="blank" class="notice" hidden role="status">输入已更改，请完成评分后重新计算。</div>
+ <div id="report" aria-live="polite">
+ <div class="figures">
+  <div class="result"><div>学术初评分 q</div><div class="big" id="q"></div><div class="sub">有效权重 86.25%</div></div>
+  <div class="result"><div>A 或 B 组概率</div><div class="big" id="p"></div><div class="sub" id="pc"></div></div>
+ </div>
+ <label for="method" class="form-title">定位模型</label><select id="method"></select>
+ <div class="notice" id="decision"></div>
+ <h3>各候选刊的条件概率</h3>
+ <svg id="probabilities" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="给定主分类和候选刊的期刊概率"></svg>
+ <p class="note" id="meta"></p>
+ <details id="pairs"><summary>限定到两本期刊</summary>
+ <div class="row"><select id="one" aria-label="第一刊"></select><select id="two" aria-label="第二刊"></select></div>
+ <div id="pairResult"></div>
+ <p class="note">分母为所选两刊的概率之和，保留设计比例。</p></details>
+ <div id="compare"><h3>同一篇论文的模型对照</h3><div id="methods"></div></div>
+ <details id="coeff"><summary>哪些输入影响了定位</summary><div id="contrib"></div></details>
+ </div>
+</aside></section>
+<section hidden id="explore">
+ <div class="block"><h2>2022 年留出样本 · 480 篇</h2>
+ <p class="sub">基准只用 v2.2 总分。联合模型使用相同的七项、领域校准和主题。可点击首版页码或出版记录核查原文。</p>
+ <div class="caseTools">
+  <label>研究方向<select id="field"></select></label>
+  <label>实际刊名<select id="journal"></select></label>
+  <label>查看记录<select id="mistake"><option value="">所有状态</option><option value="group_change=1">分组改对</option><option value="group_change=-1">分组改错</option><option value="venue_change=1">刊名改对</option><option value="venue_change=-1">刊名改错</option><option value="review">联合模型待复核</option><option value="abstain">弃评</option><option value="strict">时间与线索筛选通过</option></select></label>
+  <label>arXiv 编号<input type="search" id="lookup" autocomplete="off" placeholder="输入编号片段"></label>
+ </div>
+ <div id="caseSummary" aria-live="polite"></div><div id="compareTable"></div>
+ <p class="note">表中为当前筛选的可评论文。高置信判断只保留 A 或 B 组概率不低于 80% 或不高于 20% 的论文。候选集中期刊数量因主分类而异。</p></div>
+ <div id="caseList"></div>
+ <div class="row between"><button id="back">上一页</button><span id="count"></span><button id="forward">下一页</button></div>
+</section>
+<section id="guide" class="block guide" hidden>
+ <h2>从物理判断到期刊定位</h2>
+ <p>一篇论文实际改变了哪条物理判断，依赖什么前提，证据在哪一页？先保存这些答案。未核实优先权和同期需求时，前序差异 I1 和同期需求 H 留空。七项先按原始权重加权，再除以 86.25。若证据不足，不要用中间分数代替弃评。</p>
+ <p>模型以 2020 年 240 篇主组文章为校准材料，按每版实际有分篇数拟合。词表来自 2019 与 2021 年的 46,998 篇历史摘要。检验只读首版匿名片段，文件不含论文原文。输入原始标题、署名、投稿信息或不同深度的文字会影响判断。</p>
+ <h2>如何阅读概率</h2>
+ <p>这项试验把 Nature、Science 列为 A 组，PRL、PRX、ApJL 等八刊列为 B 组，PRD、JHEP、JCAP、ApJ 等二十四刊列为 C 组。每个主分类只考虑预设候选刊，其中 A 或 B 与 C 各占一半。刊名预测先在两组之间分配概率，再在组内分配。结果只适用于有 DOI 的已发表样本，不能解释成投稿录用率。</p>
+ <p>当两组概率都低于 80% 时，优先复查物理前提和读者群。高概率也可能出错。用“盲测复查”对照同领域样本和错例，避免用刊名反推一篇论文的可信度或当前科学价值。</p>
+ <details><summary>分组、方向与候选刊</summary><div id="catalog"></div></details>
+ <details><summary>冻结检验的各模型表现</summary><div id="stats"></div></details>
+ <details><summary>完整评价提示词 v2.2</summary><pre id="promptText"></pre></details>
+ <p class="note">计算不向外部服务器发送数据。导出只包含分项、概率与计算说明。点击外部论文链接时浏览器会打开相应网站。网页试算没有独立存证功能，新的盲测请使用项目中的分阶段命令。</p>
+</section></main>
+<footer>Physics Paper Eval　·　内容规则 v2.2　·　主分类内配额校准　·　<a href="https://github.com/0923katouC/physics-paper-eval" target="_blank" rel="noopener noreferrer">代码与数据</a></footer>
+<script type="application/json" id="config">%%CONFIG%%</script>
+<script type="application/octet-stream" id="lexicon">%%GZ%%</script>
+<script>%%CODE%%</script>
+</body>
+</html>
